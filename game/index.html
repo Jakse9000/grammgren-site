@@ -8,12 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
+  /* Country-flag emoji for Windows, which has no flag glyphs. Twemoji art, CC-BY 4.0; see fonts/TwemojiCountryFlags-LICENSE.md */
+  @font-face { font-family:'Twemoji Country Flags'; src:url('fonts/TwemojiCountryFlags.woff2') format('woff2'); unicode-range:U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F; font-display:swap; }
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-  html, body { width:100%; height:100%; background:#0a1413; overflow:hidden; font-family:'IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
+  html, body { width:100%; height:100%; background:#0a1413; overflow:hidden; font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
   body { touch-action:none; -webkit-user-select:none; user-select:none; }
   #game-container { position:absolute; top:0; left:0; background:#11201d; transform-origin:top left; box-shadow:0 24px 70px rgba(0,0,0,.55); border-radius:4px; overflow:hidden; }
   #title-bar { background:#0d1a18; padding:9px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #234a44; }
-  #title-bar .tt { font-family:'Fraunces',serif; font-size:15px; font-weight:600; color:#f4d06a; letter-spacing:.01em; }
+  #title-bar .tt { font-family:'Twemoji Country Flags','Fraunces',serif; font-size:15px; font-weight:600; color:#f4d06a; letter-spacing:.01em; }
   #title-bar a { font-size:11px; color:#3fb8a8; text-decoration:none; letter-spacing:.02em; }
   #title-bar a:hover { color:#7fe0d3; }
   #tb-actions { display:flex; align-items:center; gap:13px; }
@@ -24,9 +26,9 @@
   .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   #rc { display:block; width:100%; image-rendering:auto; cursor:none; background:#11201d; }
   #db { display:none; position:absolute; bottom:54px; left:14px; right:14px; background:#0d1a18; border:1px solid #f4d06a; border-radius:8px; padding:14px 18px; z-index:10; box-shadow:0 10px 30px rgba(0,0,0,.45); }
-  #dn { font-family:'Press Start 2P',monospace; font-size:11px; color:#f4d06a; margin-bottom:9px; }
+  #dn { font-family:'Twemoji Country Flags','Press Start 2P',monospace; font-size:11px; color:#f4d06a; margin-bottom:9px; }
   #dt { font-size:13.5px; color:#e7ece0; line-height:1.7; min-height:38px; }
-  #dh { font-family:'Press Start 2P',monospace; font-size:7px; color:#4d6a64; text-align:right; margin-top:8px; }
+  #dh { font-family:'Twemoji Country Flags','Press Start 2P',monospace; font-size:7px; color:#4d6a64; text-align:right; margin-top:8px; }
   #hud { display:flex; justify-content:space-between; padding:9px 16px; background:#0d1a18; font-size:11px; color:#8fa8a2; border-top:1px solid #234a44; align-items:center; gap:10px; }
   #loc { color:#f4d06a; font-weight:500; }
   #sec { color:#3fb8a8; }
@@ -34,26 +36,26 @@
   #mbc { display:none; position:fixed; left:0; right:0; bottom:0; z-index:40; justify-content:space-between; align-items:flex-end; padding:16px 20px calc(16px + env(safe-area-inset-bottom)); pointer-events:none; }
   #mbc > * { pointer-events:auto; }
   #dpad { display:grid; grid-template-columns:repeat(3,52px); grid-template-rows:repeat(3,52px); gap:7px; }
-  #dpad button { font-family:'IBM Plex Mono',monospace; font-size:20px; background:rgba(22,48,43,.86); color:#e7ece0; border:1px solid #2c5a52; border-radius:11px; cursor:pointer; }
+  #dpad button { font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-size:20px; background:rgba(22,48,43,.86); color:#e7ece0; border:1px solid #2c5a52; border-radius:11px; cursor:pointer; }
   #dpad button:active { background:#1e4840; border-color:#3fb8a8; }
   #mu{grid-column:2;grid-row:1;} #ml{grid-column:1;grid-row:2;} #mr{grid-column:3;grid-row:2;} #md{grid-column:2;grid-row:3;}
-  #mt { width:96px; height:96px; border-radius:50%; background:rgba(244,208,106,.94); color:#11201d; border:none; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:14px; letter-spacing:.02em; cursor:pointer; }
+  #mt { width:96px; height:96px; border-radius:50%; background:rgba(244,208,106,.94); color:#11201d; border:none; font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-weight:600; font-size:14px; letter-spacing:.02em; cursor:pointer; }
   #mt:active { background:#ffe08a; }
   #so { position:absolute; inset:0; background:linear-gradient(160deg,#0d1a18 0%,#11201d 55%,#0c2a26 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; z-index:20; padding:26px; text-align:center; }
-  #so .kicker { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#3fb8a8; }
-  #so h2 { font-family:'Fraunces',serif; font-size:clamp(30px,6vw,48px); font-weight:600; color:#f4d06a; line-height:1.04; }
+  #so .kicker { font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#3fb8a8; }
+  #so h2 { font-family:'Twemoji Country Flags','Fraunces',serif; font-size:clamp(30px,6vw,48px); font-weight:600; color:#f4d06a; line-height:1.04; }
   #so p:not(.kicker) { font-size:13px; color:#b9c8c3; line-height:2.05; max-width:460px; }
   #so .hi { color:#f4d06a; }
   #so .sec { color:#7fe0d3; }
-  #sp { font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:14px; background:#f4d06a; color:#11201d; border:none; padding:15px 34px; cursor:pointer; border-radius:999px; transition:transform .15s, background .2s; margin-top:8px; }
+  #sp { font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-weight:600; font-size:14px; background:#f4d06a; color:#11201d; border:none; padding:15px 34px; cursor:pointer; border-radius:999px; transition:transform .15s, background .2s; margin-top:8px; }
   #sp:hover { background:#ffe08a; transform:translateY(-1px); }
   #footer { background:#0d1a18; padding:8px 16px; font-size:9px; color:#5d7a74; text-align:center; border-top:1px solid #1a302c; line-height:1.7; }
   #footer a { color:#3fb8a8; text-decoration:none; }
   #footer a:hover { color:#7fe0d3; }
-  #win { position:absolute; top:18px; left:50%; transform:translateX(-50%) translateY(-14px); opacity:0; pointer-events:none; background:#f4d06a; color:#11201d; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12px; padding:11px 20px; border-radius:999px; z-index:30; transition:opacity .45s ease, transform .45s ease; box-shadow:0 10px 30px rgba(0,0,0,.45); white-space:nowrap; }
+  #win { position:absolute; top:18px; left:50%; transform:translateX(-50%) translateY(-14px); opacity:0; pointer-events:none; background:#f4d06a; color:#11201d; font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-weight:600; font-size:12px; padding:11px 20px; border-radius:999px; z-index:30; transition:opacity .45s ease, transform .45s ease; box-shadow:0 10px 30px rgba(0,0,0,.45); white-space:nowrap; }
   #win.show { opacity:1; transform:translateX(-50%) translateY(0); }
   @media (hover:none) and (pointer:coarse){ #mbc{display:flex;} #hud .ctrl{display:none;} }
-  #so p.tri { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.08em; color:#7fe0d3; max-width:none; margin-top:-2px; }
+  #so p.tri { font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-size:14px; letter-spacing:.08em; color:#7fe0d3; max-width:none; margin-top:-2px; }
   #so p.tri b { color:#f4d06a; font-weight:600; }
   /* ── flair ── */
   #db { display:none; gap:14px; align-items:flex-start; border-width:2px; border-radius:10px; background:linear-gradient(180deg,#10211e 0%,#0b1715 100%); box-shadow:0 0 0 3px #0b1715,0 14px 36px rgba(0,0,0,.55); }
@@ -75,11 +77,11 @@
   #fin { position:absolute; inset:0; z-index:30; display:none; align-items:center; justify-content:center; background:rgba(6,14,13,.78); }
   #fin.show { display:flex; }
   #fin .card { background:#0d1a18; border:2px solid #f4d06a; border-radius:14px; padding:26px 30px; max-width:470px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.6); }
-  #fin h3 { font-family:'Fraunces',serif; font-size:30px; color:#f4d06a; margin:6px 0 10px; }
+  #fin h3 { font-family:'Twemoji Country Flags','Fraunces',serif; font-size:30px; color:#f4d06a; margin:6px 0 10px; }
   #fin p { color:#b9c8c3; font-size:13px; line-height:1.75; margin-bottom:18px; }
   #fin .kick { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#3fb8a8; }
   #fin .btns { display:flex; flex-wrap:wrap; gap:9px; justify-content:center; }
-  #fin a, #fin button { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; text-decoration:none; padding:10px 15px; border-radius:999px; cursor:pointer; border:1px solid #3fb8a8; color:#7fe0d3; background:none; }
+  #fin a, #fin button { font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-size:12px; font-weight:600; text-decoration:none; padding:10px 15px; border-radius:999px; cursor:pointer; border:1px solid #3fb8a8; color:#7fe0d3; background:none; }
   #fin a.pri { background:#f4d06a; border-color:#f4d06a; color:#11201d; }
 </style>
 </head>
@@ -165,6 +167,7 @@
   </div>
 
 <script>
+try{document.fonts.load('16px "Twemoji Country Flags"','\ud83c\udde9\ud83c\uddf0');}catch(e){}
 const CV=document.getElementById('rc');let X=CV.getContext('2d');
 const W=840,H=510;CV.width=W;CV.height=H;let RK=1;
 
@@ -430,9 +433,9 @@ function drawIntFrame(ts){
   const near=Math.abs(P.x+P.w/2-ex)<48&&P.y+P.h>IFB-48;
   const pulse=0.5+0.5*Math.sin(ts*0.006);
   X.textAlign='center';
-  X.fillStyle=`rgba(244,208,106,${near?pulse:0.5})`;X.font='6px "Press Start 2P"';
+  X.fillStyle=`rgba(244,208,106,${near?pulse:0.5})`;X.font='6px "Twemoji Country Flags","Press Start 2P"';
   X.fillText('EXIT',ex,dtop-6);
-  if(near){X.fillStyle=`rgba(244,208,106,${pulse})`;X.font='5px "Press Start 2P"';X.fillText('▼ SPACE / TALK',ex,dtop-18);}
+  if(near){X.fillStyle=`rgba(244,208,106,${pulse})`;X.font='5px "Twemoji Country Flags","Press Start 2P"';X.fillText('▼ SPACE / TALK',ex,dtop-18);}
   X.textAlign='left';
 }
 function intBlocked(px,py,sid){
@@ -525,7 +528,7 @@ function drawCRFlag(fx,fy,fw,fh){const s=fh/5,cols=['#002b7f','#ffffff','#ce1126
 // ── FURNITURE RENDERERS (outlined pixel style) ───────────────────────────────
 const OL='#14101c';
 function fShadow(it){X.fillStyle='rgba(0,0,0,0.22)';X.fillRect(it.x+4,it.y+6,it.w,it.h);}
-function fitFont(t,maxW,sz,min){let s=sz;X.font=s+'px "Press Start 2P"';while(s>(min||6)&&X.measureText(t).width>maxW){s--;X.font=s+'px "Press Start 2P"';}return s;}
+function fitFont(t,maxW,sz,min){let s=sz;X.font=s+'px "Twemoji Country Flags","Press Start 2P"';while(s>(min||6)&&X.measureText(t).width>maxW){s--;X.font=s+'px "Twemoji Country Flags","Press Start 2P"';}return s;}
 function fCenter(cx,y,t,c,sz,maxW){X.fillStyle=c;fitFont(t,maxW||9999,Math.max(sz,8),7);X.textAlign='center';X.fillText(t,cx,y);X.textAlign='left';}
 function oRect(x,y,w,h,c){X.fillStyle=OL;X.fillRect(x-1,y-1,w+2,h+2);X.fillStyle=c;X.fillRect(x,y,w,h);}
 function plaque(cx,y,t,c){const s=fitFont(t,220,9,7),tw=X.measureText(t).width+12;
@@ -704,8 +707,8 @@ function drawFrontWall(r,ts){
   X.fillStyle='rgba(0,0,0,0.25)';X.fillRect(mx+4,my+5,mw,mh);
   oRect(mx,my,mw,mh,r.th.trim);X.fillStyle=OL;X.fillRect(mx+4,my+4,mw-8,mh-8);X.fillStyle='#2a1e14';X.fillRect(mx+5,my+5,mw-10,mh-10);
   X.fillStyle='rgba(255,255,255,0.06)';for(let k=0;k<mw-12;k+=4)X.fillRect(mx+6+k,my+6,2,mh-12);
-  X.textAlign='center';X.fillStyle=`rgba(244,208,106,${near?pulse:0.85})`;X.font='10px "Press Start 2P"';X.fillText('EXIT',ex,my+20);
-  X.font='8px "Press Start 2P"';X.fillText('▼',ex,my+31);
+  X.textAlign='center';X.fillStyle=`rgba(244,208,106,${near?pulse:0.85})`;X.font='10px "Twemoji Country Flags","Press Start 2P"';X.fillText('EXIT',ex,my+20);
+  X.font='8px "Twemoji Country Flags","Press Start 2P"';X.fillText('▼',ex,my+31);
   if(near){X.fillStyle='rgba(13,26,24,0.88)';X.fillRect(ex-44,my-20,88,14);X.fillStyle=`rgba(244,208,106,${pulse})`;X.fillText('SPACE: OUT',ex,my-10);}
   X.textAlign='left';
 }
@@ -917,17 +920,17 @@ function dBuild(b,ts){
   const dz=b.doorZone;
   if(INTERIORS[b.id]&&ov(P.x,P.y,P.w,P.h,dz.x,dz.y,dz.w,dz.h)){const pulse=0.6+0.4*Math.sin(ts*0.006);
     X.fillStyle=`rgba(255,220,60,${pulse})`;X.fillRect(dx-3,dt-11,dw+6,3);
-    X.font='8px "Press Start 2P"';X.fillStyle='rgba(13,26,24,0.9)';X.fillRect(dx+dw/2-38,dt-30,76,15);X.fillStyle=`rgba(244,208,106,${0.7+0.3*pulse})`;X.textAlign='center';X.fillText('▲ ENTER',dx+dw/2,dt-19);X.textAlign='left';}
+    X.font='8px "Twemoji Country Flags","Press Start 2P"';X.fillStyle='rgba(13,26,24,0.9)';X.fillRect(dx+dw/2-38,dt-30,76,15);X.fillStyle=`rgba(244,208,106,${0.7+0.3*pulse})`;X.textAlign='center';X.fillText('▲ ENTER',dx+dw/2,dt-19);X.textAlign='left';}
 }
 function npcHeart(n,ts){if(!n.heart)return;const hs=0.85+0.15*Math.sin(ts*0.005);X.save();X.translate(n.x+15,n.y-2);X.scale(hs,hs);X.fillStyle='#ff3366';X.beginPath();X.moveTo(0,0);X.bezierCurveTo(0,-3,-5,-3,-5,0);X.bezierCurveTo(-5,3,0,6,0,8);X.bezierCurveTo(0,6,5,3,5,0);X.bezierCurveTo(5,-3,0,-3,0,0);X.fill();X.restore();}
 let nearTag=false;
 function npcTag(n,ts){
   if(d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)>=36*36)return;nearTag=true;
   const bob=Math.round(Math.sin(ts*0.008)*1.5);
-  X.font='9px "Press Start 2P"';const tw=X.measureText(n.name).width+12;
+  X.font='9px "Twemoji Country Flags","Press Start 2P"';const tw=X.measureText(n.name).width+12;
   X.fillStyle='rgba(13,26,24,0.9)';X.fillRect(n.x+8-tw/2,n.y-24,tw,15);X.fillStyle='#f4d06a';X.fillRect(n.x+8-tw/2,n.y-23,2,14);
   X.fillStyle='#e7ece0';X.textAlign='center';X.fillText(n.name,n.x+8,n.y-12);
-  X.fillStyle='#f4d06a';X.font='10px "Press Start 2P"';X.fillText('!',n.x+8,n.y-27+bob);X.textAlign='left';
+  X.fillStyle='#f4d06a';X.font='10px "Twemoji Country Flags","Press Start 2P"';X.fillText('!',n.x+8,n.y-27+bob);X.textAlign='left';
 }
 function dNpc(n,ts){
   if(n.isBird){drawToucan(n.x,n.y,ts);npcTag(n,ts);return;}
@@ -943,11 +946,11 @@ function dNpc(n,ts){
 function dIntNpc(n,ts){
   if(n.isSign){const near=d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)<36*36,pulse=0.6+0.4*Math.sin(ts*0.006);
     X.fillStyle='#14101c';X.fillRect(n.x+6,n.y,5,22);X.fillStyle='#7a5a2a';X.fillRect(n.x+7,n.y,3,21);
-    X.font='9px "Press Start 2P"';const tw=Math.max(90,X.measureText(n.name).width+18);
+    X.font='9px "Twemoji Country Flags","Press Start 2P"';const tw=Math.max(90,X.measureText(n.name).width+18);
     X.fillStyle='#14101c';X.fillRect(n.x+8-tw/2-1,n.y-17,tw+2,34);X.fillStyle='#3a2616';X.fillRect(n.x+8-tw/2,n.y-16,tw,32);X.fillStyle='rgba(255,255,255,0.08)';X.fillRect(n.x+8-tw/2,n.y-16,tw,2);
     X.strokeStyle=near?`rgba(244,208,106,${pulse})`:'rgba(244,208,106,0.45)';X.lineWidth=1;X.strokeRect(n.x+8-tw/2+2.5,n.y-13.5,tw-5,27);
     X.fillStyle='#f4d06a';X.textAlign='center';X.fillText(n.name,n.x+8,n.y);
-    X.fillStyle=near?'#e7ece0':'#9ab0aa';X.font='7px "Press Start 2P"';X.fillText(near?'▸ SPACE':'read me',n.x+8,n.y+11);X.textAlign='left';return;}
+    X.fillStyle=near?'#e7ece0':'#9ab0aa';X.font='7px "Twemoji Country Flags","Press Start 2P"';X.fillText(near?'▸ SPACE':'read me',n.x+8,n.y+11);X.textAlign='left';return;}
   X.save();X.translate(n.x+8,n.y+26);X.scale(1.5,1.5);X.translate(-(n.x+8),-(n.y+26));drawChar(n.x+1,n.y,lookFor(n),ts,false,0);npcHeart(n,ts);X.restore();
   X.save();X.translate(0,-12);npcTag(n,ts);X.restore();
 }
@@ -1013,9 +1016,9 @@ function dEgg(e,ts){
   X.fillStyle=`rgba(255,110,255,${g*0.22})`;X.beginPath();X.arc(e.x+9,e.y+9,16,0,Math.PI*2);X.fill();
   X.fillStyle='rgba(0,0,0,0.25)';X.fillRect(e.x+2,e.y+19,16,3);
   oRect(e.x,e.y+bob,18,18,'#2a1e2e');X.strokeStyle=`rgba(255,110,255,${0.5+0.5*g})`;X.lineWidth=1;X.strokeRect(e.x+1.5,e.y+1.5+bob,15,15);
-  X.font='12px serif';X.textAlign='center';X.fillText(e.icon,e.x+9,e.y+14+bob);
+  X.font='12px "Twemoji Country Flags",serif';X.textAlign='center';X.fillText(e.icon,e.x+9,e.y+14+bob);
   if(g>0.8){X.fillStyle='#fff';X.fillRect(e.x+17,e.y-2+bob,2,2);X.fillRect(e.x-2,e.y+15+bob,1,1);}
-  if(d2(P.x+P.w/2,P.y+P.h/2,e.x+9,e.y+9)<38*38){X.font='8px "Press Start 2P"';X.fillStyle='rgba(13,26,24,0.88)';X.fillRect(e.x-22,e.y-19,62,13);X.fillStyle='#ff9aff';X.fillText('SPACE',e.x+9,e.y-9);}
+  if(d2(P.x+P.w/2,P.y+P.h/2,e.x+9,e.y+9)<38*38){X.font='8px "Twemoji Country Flags","Press Start 2P"';X.fillStyle='rgba(13,26,24,0.88)';X.fillRect(e.x-22,e.y-19,62,13);X.fillStyle='#ff9aff';X.fillText('SPACE',e.x+9,e.y-9);}
   X.textAlign='left';
 }
 function dPlane(ap,ts,tailFlags){
@@ -1044,12 +1047,12 @@ function dPlane(ap,ts,tailFlags){
 }
 function planePrompt(ap,az,ts,line){
   if(!ov(P.x,P.y,P.w,P.h,az.x,az.y,az.w,az.h))return;
-  const pulse=0.6+0.4*Math.sin(ts*0.006);X.font='8px "Press Start 2P"';const tw=X.measureText(line).width+16;
+  const pulse=0.6+0.4*Math.sin(ts*0.006);X.font='8px "Twemoji Country Flags","Press Start 2P"';const tw=X.measureText(line).width+16;
   const by=ap.y+ap.h+26;X.fillStyle='rgba(13,26,24,0.9)';X.fillRect(ap.x+ap.w/2-tw/2,by,tw,26);X.fillStyle=`rgba(244,208,106,${pulse})`;X.fillRect(ap.x+ap.w/2-tw/2,by,tw,2);
   X.textAlign='center';X.fillStyle='#f4d06a';X.fillText('✈ SPACE',ap.x+ap.w/2,by+12);X.fillStyle='#e7ece0';X.fillText(line,ap.x+ap.w/2,by+22);X.textAlign='left';
 }
 function signPost(x,y,t,bg){
-  X.font='8px "Press Start 2P"';const tw=X.measureText(t).width+12;
+  X.font='8px "Twemoji Country Flags","Press Start 2P"';const tw=X.measureText(t).width+12;
   X.fillStyle=OL;X.fillRect(x+tw/2-2,y+10,4,22);X.fillStyle='#9aa0a6';X.fillRect(x+tw/2-1,y+11,2,20);
   oRect(x,y,tw,14,bg);X.fillStyle='rgba(255,255,255,0.18)';X.fillRect(x,y,tw,2);X.fillStyle='#fff';X.textAlign='center';X.fillText(t,x+tw/2,y+11);X.textAlign='left';
 }
@@ -1075,7 +1078,7 @@ function dCar(c,ts){
   else{const fwd=c.dy>0;oRect(x+2,y+5,w-4,hh-10,dark);X.fillStyle='#9ad0f0';X.fillRect(x+2,fwd?y+hh-9:y+5,w-4,3);X.fillRect(x+2,fwd?y+5:y+hh-8,w-4,2);
     X.fillStyle='#fff2a0';X.fillRect(x+1,fwd?y+hh-1:y,3,1);X.fillRect(x+w-4,fwd?y+hh-1:y,3,1);X.fillStyle='#ff3a2a';X.fillRect(x+1,fwd?y:y+hh-1,3,1);X.fillRect(x+w-4,fwd?y:y+hh-1,3,1);
     if(c._taxi){oRect(x+w/2-1,y+hh/2-3,2,6,'#ffd34d');}}
-  if(isHonking&&blink){X.font='8px "Press Start 2P"';const tw=X.measureText('¡PIII!').width+8;X.fillStyle=OL;X.fillRect(x+w/2-tw/2-1,y-20,tw+2,14);X.fillStyle='#fffaf0';X.fillRect(x+w/2-tw/2,y-19,tw,12);
+  if(isHonking&&blink){X.font='8px "Twemoji Country Flags","Press Start 2P"';const tw=X.measureText('¡PIII!').width+8;X.fillStyle=OL;X.fillRect(x+w/2-tw/2-1,y-20,tw+2,14);X.fillStyle='#fffaf0';X.fillRect(x+w/2-tw/2,y-19,tw,12);
     X.fillStyle='#d8261e';X.textAlign='center';X.fillText('¡PIII!',x+w/2,y-9);X.textAlign='left';}
 }
 function drawCR(ts){
@@ -1108,7 +1111,7 @@ function drawCR(ts){
   X.fillStyle='rgba(0,0,0,0.25)';X.fillRect(bth.x+4,bth.y+6,bth.w,bth.h);
   oRect(bth.x,bth.y+8,bth.w,bth.h-8,'#e8d8b0');X.fillStyle='rgba(0,0,0,0.12)';for(let k=bth.x+6;k<bth.x+bth.w;k+=8)X.fillRect(k,bth.y+9,1,bth.h-10);
   X.fillStyle=OL;X.fillRect(bth.x-5,bth.y-3,bth.w+10,13);for(let k=0;k<bth.w+8;k+=8){X.fillStyle=(k/8)%2?'#fffaee':'#1e8a4a';X.fillRect(bth.x-4+k,bth.y-2,Math.min(8,bth.w+8-k),11);}
-  X.font='8px "Press Start 2P"';X.textAlign='center';X.fillStyle='#b83a1a';X.fillText('PUERTO',bth.x+bth.w/2,bth.y+20);X.fillText('VIEJO',bth.x+bth.w/2,bth.y+30);X.textAlign='left';
+  X.font='8px "Twemoji Country Flags","Press Start 2P"';X.textAlign='center';X.fillStyle='#b83a1a';X.fillText('PUERTO',bth.x+bth.w/2,bth.y+20);X.fillText('VIEJO',bth.x+bth.w/2,bth.y+30);X.textAlign='left';
   if(ov(P.x,P.y,P.w,P.h,bz.x,bz.y,bz.w,bz.h)){const pulse=0.6+0.4*Math.sin(ts*0.006);X.fillStyle=`rgba(255,220,60,${pulse})`;X.fillRect(bth.x-4,bth.y-6,bth.w+8,2);}
   // lamps & festival lights
   const sjLamps=[{x:220,y:156},{x:600,y:156},{x:220,y:432},{x:600,y:432},{x:196,y:220},{x:196,y:380},{x:624,y:220},{x:624,y:380}];
@@ -1122,7 +1125,7 @@ function drawCR(ts){
     oRect(jb.x+6,jb.y+9,17,19,'#fffaf0');oRect(jb.x+27,jb.y+8,17,14,'#ffe08a');oRect(jb.x+26,jb.y+24,14,7,'#d8f0ff');
     X.fillStyle='#d8261e';X.fillRect(jb.x+13,jb.y+7,3,3);X.fillRect(jb.x+34,jb.y+6,3,3);
     X.fillStyle='rgba(0,0,0,0.45)';for(let k=0;k<4;k++)X.fillRect(jb.x+8,jb.y+13+k*3,12,1);
-    X.font='8px "Press Start 2P"';const lab=near?'▸ SPACE':'SE BUSCA',tw=X.measureText(lab).width+12;X.textAlign='center';X.fillStyle='rgba(13,26,24,0.9)';X.fillRect(jb.x+jb.w/2-tw/2,jb.y-18,tw,14);
+    X.font='8px "Twemoji Country Flags","Press Start 2P"';const lab=near?'▸ SPACE':'SE BUSCA',tw=X.measureText(lab).width+12;X.textAlign='center';X.fillStyle='rgba(13,26,24,0.9)';X.fillRect(jb.x+jb.w/2-tw/2,jb.y-18,tw,14);
     X.fillStyle=near?`rgba(244,208,106,${pulse})`:'#f4d06a';X.fillText(lab,jb.x+jb.w/2,jb.y-7);X.textAlign='left';if(near)nearTag=true;
   }
   for(const b of CR_BLDS)dBuild(b,ts);
@@ -1133,7 +1136,7 @@ function drawCR(ts){
     X.fillStyle='rgba(0,0,0,0.25)';X.fillRect(bs.x+4,bs.y+5,bs.w,bs.h);
     oRect(bs.x,bs.y+4,bs.w,bs.h-4,'#9ad0f0');X.fillStyle='rgba(255,255,255,0.4)';X.fillRect(bs.x+3,bs.y+6,6,bs.h-10);
     oRect(bs.x-3,bs.y,bs.w+6,5,'#2a5a9a');oRect(bs.x+6,bs.y+bs.h-7,bs.w-12,4,'#8a5a2a');
-    X.font='9px "Press Start 2P"';X.textAlign='center';X.fillStyle='#14305a';X.fillText('BUS',bs.x+bs.w/2,bs.y+17);X.textAlign='left';
+    X.font='9px "Twemoji Country Flags","Press Start 2P"';X.textAlign='center';X.fillStyle='#14305a';X.fillText('BUS',bs.x+bs.w/2,bs.y+17);X.textAlign='left';
   }
   for(const e of CR_EGGS)if(!e.found)dEgg(e,ts);
   // airport
@@ -1203,7 +1206,7 @@ function dPlayer(ts){
   drawChar(sx,sy-7,JACOB_LOOK,ts,mv,P.dir);X.restore();
   const hideTag=nearTag;nearTag=false;if(hideTag)return;
   if(big)sy-=12;
-  X.font='8px "Press Start 2P"';X.fillStyle='rgba(13,26,24,0.85)';X.fillRect(sx-16,sy-25,46,13);X.fillStyle='#f4d06a';X.textAlign='center';X.fillText('JACOB',sx+7,sy-15);X.textAlign='left';
+  X.font='8px "Twemoji Country Flags","Press Start 2P"';X.fillStyle='rgba(13,26,24,0.85)';X.fillRect(sx-16,sy-25,46,13);X.fillStyle='#f4d06a';X.textAlign='center';X.fillText('JACOB',sx+7,sy-15);X.textAlign='left';
 }
 function applyGrade(){
   const g=X.createRadialGradient(W/2,H/2,H*0.34,W/2,H/2,H*0.96);
@@ -1395,7 +1398,7 @@ function drawPortrait(n){
   const pc=document.getElementById('dp'),c=pc.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,64,64);
   const reg=regionOf(scene);
   const bg=c.createLinearGradient(0,0,0,64);bg.addColorStop(0,reg==='cr'?'#2c6b5a':'#24475e');bg.addColorStop(1,reg==='cr'?'#163d30':'#14283a');c.fillStyle=bg;c.fillRect(0,0,64,64);
-  if(n.isEgg||n.isSign||n.isAnimal){c.font='34px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n.icon||(n.isAnimal?'🐈':'📋'),32,35);return;}
+  if(n.isEgg||n.isSign||n.isAnimal){c.font='34px "Twemoji Country Flags",serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n.icon||(n.isAnimal?'🐈':'📋'),32,35);return;}
   const old=X;X=c;X.save();X.scale(4,4);
   if(n.isBird)drawToucan(-1,2,0);else drawChar(1,3,n===JACOB_NPC?JACOB_LOOK:lookFor(n),0,false,0);
   X.restore();X=old;
@@ -1446,8 +1449,8 @@ function drawFlight(ts,dt){
   X.fillStyle='rgba(244,208,106,0.9)';for(let u=0;u<=e;u+=0.018){const p=q(u);X.fillRect(p.x-1,p.y-1,3,3);}
   X.fillStyle='rgba(244,208,106,0.25)';for(let u=e;u<=1;u+=0.018){const p=q(u);X.fillRect(p.x-1,p.y-1,2,2);}
   for(const [pt,lab] of [[A,from],[B,to]]){X.fillStyle='#0d1a18';X.fillRect(pt.x-46,pt.y+14,92,34);X.strokeStyle='#f4d06a';X.lineWidth=2;X.strokeRect(pt.x-46,pt.y+14,92,34);
-    (lab.f==='dk'?drawDanishFlag:drawCRFlag)(pt.x-38,pt.y+22,18,12);X.fillStyle='#f4d06a';X.font='10px "Press Start 2P"';X.textAlign='left';X.fillText(lab.c,pt.x-14,pt.y+33);
-    X.fillStyle='#b9c8c3';X.font='7px "Press Start 2P"';X.textAlign='center';X.fillText(lab.n,pt.x,pt.y+44);
+    (lab.f==='dk'?drawDanishFlag:drawCRFlag)(pt.x-38,pt.y+22,18,12);X.fillStyle='#f4d06a';X.font='10px "Twemoji Country Flags","Press Start 2P"';X.textAlign='left';X.fillText(lab.c,pt.x-14,pt.y+33);
+    X.fillStyle='#b9c8c3';X.font='7px "Twemoji Country Flags","Press Start 2P"';X.textAlign='center';X.fillText(lab.n,pt.x,pt.y+44);
     X.fillStyle='#f4d06a';X.beginPath();X.arc(pt.x,pt.y,4,0,Math.PI*2);X.fill();}
   // plane
   const p=q(e),p2=q(Math.min(1,e+0.01)),ang=Math.atan2(p2.y-p.y,p2.x-p.x);
@@ -1457,10 +1460,10 @@ function drawFlight(ts,dt){
   X.restore();
   // contrail
   for(let k=1;k<14;k++){const u=Math.max(0,e-k*0.012),cp=q(u);X.fillStyle=`rgba(255,255,255,${0.25-k*0.017})`;X.fillRect(cp.x-2,cp.y-1,4,2);}
-  X.textAlign='center';X.fillStyle='#f4d06a';X.font='16px "Press Start 2P"';X.fillText(`${from.c} >>> ${to.c}`,W/2,56);
-  X.fillStyle='#e7ece0';X.font='10px "Press Start 2P"';X.fillText(`${Math.round(9517*e).toLocaleString('en-US')} / 9,517 km`,W/2,80);
-  X.fillStyle='rgba(231,236,224,0.8)';X.font='10px "Press Start 2P"';X.fillText(toCR?'Loading: pura vida...':'Loading: hygge...',W/2,H-30);
-  X.fillStyle='rgba(231,236,224,0.55)';X.font='8px "Press Start 2P"';X.fillText('SPACE / TALK to skip',W/2,H-12);X.textAlign='left';
+  X.textAlign='center';X.fillStyle='#f4d06a';X.font='16px "Twemoji Country Flags","Press Start 2P"';X.fillText(`${from.c} >>> ${to.c}`,W/2,56);
+  X.fillStyle='#e7ece0';X.font='10px "Twemoji Country Flags","Press Start 2P"';X.fillText(`${Math.round(9517*e).toLocaleString('en-US')} / 9,517 km`,W/2,80);
+  X.fillStyle='rgba(231,236,224,0.8)';X.font='10px "Twemoji Country Flags","Press Start 2P"';X.fillText(toCR?'Loading: pura vida...':'Loading: hygge...',W/2,H-30);
+  X.fillStyle='rgba(231,236,224,0.55)';X.font='8px "Twemoji Country Flags","Press Start 2P"';X.fillText('SPACE / TALK to skip',W/2,H-12);X.textAlign='left';
   if(flight.t>=1&&!fading)fadeStart(flight.to);
 }
 

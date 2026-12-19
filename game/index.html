@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jacob Gramm Gren — Danish language teacher | Interactive portfolio</title>
-<meta name="description" content="Jacob Gramm Gren — Danish language teacher (Dansk som andetsprog), writer and endurance runner. A decade in adult and higher education. Trilingual (Danish, English, Spanish). Based in San José, Costa Rica. Creator of the Dansk Plus grammar app. Available for language-teaching roles, onsite or remote.">
+<meta name="description" content="Jacob Gramm Gren — Danish language teacher (Dansk som andetsprog), writer and endurance runner. A decade in adult and higher education. Trilingual (Danish, English, Spanish). Based in San José, Costa Rica. Creator of the Dansk Plus grammar app. Work permit from January 2027; open to roles in teaching, learning design, cultural exchange and international cooperation, onsite or remote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -55,25 +55,51 @@
   @media (hover:none) and (pointer:coarse){ #mbc{display:flex;} #hud .ctrl{display:none;} }
   #so p.tri { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:.08em; color:#7fe0d3; max-width:none; margin-top:-2px; }
   #so p.tri b { color:#f4d06a; font-weight:600; }
+  /* ── flair ── */
+  #db { display:none; gap:14px; align-items:flex-start; border-width:2px; border-radius:10px; background:linear-gradient(180deg,#10211e 0%,#0b1715 100%); box-shadow:0 0 0 3px #0b1715,0 14px 36px rgba(0,0,0,.55); }
+  #dp { flex:none; width:64px; height:64px; image-rendering:pixelated; border-radius:8px; background:#1b3531; border:1px solid #2c5a52; }
+  #dbody { flex:1; min-width:0; }
+  #dn { display:inline-block; background:#f4d06a; color:#11201d; padding:5px 8px 4px; border-radius:4px; font-size:9px; margin-bottom:8px; }
+  #dh { animation:blink 1.1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:.35; } }
+  #clk { color:#b9c8c3; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #toast { position:absolute; top:62px; left:50%; transform:translateX(-50%) translateY(-10px); opacity:0; pointer-events:none; z-index:15; background:#0d1a18; color:#e7ece0; border:1px solid #f4d06a; border-radius:999px; padding:8px 16px; font-size:12px; letter-spacing:.02em; transition:opacity .25s, transform .25s; box-shadow:0 8px 24px rgba(0,0,0,.45); white-space:nowrap; }
+  #toast b { color:#f4d06a; font-weight:600; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  #so { gap:11px; }
+  #so-scene { width:336px; height:96px; image-rendering:pixelated; margin-bottom:4px; }
+  #so .tips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:560px; }
+  #so .tips span { font-size:11.5px; color:#b9c8c3; border:1px solid #234a44; background:rgba(13,26,24,.6); border-radius:999px; padding:6px 12px; }
+  #so .tips b { color:#f4d06a; font-weight:600; }
+  #so .now { font-size:12px; color:#7fe0d3; letter-spacing:.04em; }
+  #fin { position:absolute; inset:0; z-index:30; display:none; align-items:center; justify-content:center; background:rgba(6,14,13,.78); }
+  #fin.show { display:flex; }
+  #fin .card { background:#0d1a18; border:2px solid #f4d06a; border-radius:14px; padding:26px 30px; max-width:470px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+  #fin h3 { font-family:'Fraunces',serif; font-size:30px; color:#f4d06a; margin:6px 0 10px; }
+  #fin p { color:#b9c8c3; font-size:13px; line-height:1.75; margin-bottom:18px; }
+  #fin .kick { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#3fb8a8; }
+  #fin .btns { display:flex; flex-wrap:wrap; gap:9px; justify-content:center; }
+  #fin a, #fin button { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; text-decoration:none; padding:10px 15px; border-radius:999px; cursor:pointer; border:1px solid #3fb8a8; color:#7fe0d3; background:none; }
+  #fin a.pri { background:#f4d06a; border-color:#f4d06a; color:#11201d; }
 </style>
 </head>
 <body>
 <section class="sr-only" aria-label="About Jacob Gramm Gren">
   <h1>Jacob Gramm Gren — Danish language teacher, writer and endurance runner</h1>
-  <p>Jacob Gramm Gren is a Danish language teacher specialising in Dansk som andetsprog (Danish as a second language), with a decade in adult and higher education. Until 2026 he was a language consultant (sprogkonsulent) at UCplus Dansk in Denmark; he now lives in San José, Costa Rica, where he is available for language-teaching roles — onsite or remote. He is the creator of Dansk Plus (danskplus.dk), a Danish-grammar learning app for iOS and Android.</p>
+  <p>Jacob Gramm Gren is a Danish language teacher specialising in Dansk som andetsprog (Danish as a second language), with a decade in adult and higher education. From February 2023 to 2026 he was a language consultant (sprogkonsulent) at UCplus Dansk in Silkeborg, Denmark; he now lives in San José, Costa Rica, and has a Costa Rican work permit from January 2027. He is open to roles in teaching, learning design, cultural exchange and international cooperation, onsite or remote. He is the creator of Dansk Plus (danskplus.dk), a Danish-grammar learning app for iOS and Android.</p>
   <h2>Experience</h2>
   <ul>
     <li>Language teacher / consultant (sprogkonsulent), UCplus Dansk — Danish as a second language, adult learners.</li>
     <li>Elected staff representative (tillidsrepraesentant) for colleagues.</li>
-    <li>Previously taught at Scenekunsthojskolen Snoghoj, a Danish residential college for the performing arts.</li>
     <li>A decade designing and refreshing curricula and exam-aligned classroom materials.</li>
-    <li>Six years at Snoghoj folk high school, latterly as vice principal: EU, Nordic and private project funding, staff and curriculum.</li>
+    <li>Snoghøj Folk High School, September 2016 – March 2022: teacher, business developer and latterly vice principal. Secured and managed funding from Erasmus+, Creative Europe, the European Solidarity Corps and NordPlus; partnerships across Europe and Latin America.</li>
+    <li>Board member, Danmarks Teaterforeninger (2019–2022).</li>
     <li>Facilitator at UNLEASH (2017), the global innovation lab on the UN Sustainable Development Goals.</li>
   </ul>
   <h2>Education</h2>
   <ul><li>University of Southern Denmark (SDU) — Dansk som Andetsprog (Danish as a Second Language), 2024–2026.</li><li>MA, Middle East Studies, University of Southern Denmark, 2015–2017.</li><li>BA, Study of Religion, University of Southern Denmark, 2012–2015.</li></ul>
   <h2>Languages</h2>
-  <p>Danish (native), English (fluent), Spanish (working proficiency, improving).</p>
+  <p>Danish (native), English (near-native), Spanish (building fluency).</p>
   <h2>Beyond the classroom</h2>
   <p>Endurance runner (Silkeborg Atletik Klub, SAK 77), heavy metal vinyl collector, and an aspiring author of language-education books and learning materials.</p>
   <h2>Contact</h2>
@@ -90,27 +116,42 @@
     </div>
   </div>
   <canvas id="rc" width="560" height="340"></canvas>
-  <div id="db"><div id="dn"></div><div id="dt"></div><div id="dh">▼ SPACE / TALK to continue</div></div>
+  <div id="db"><canvas id="dp" width="64" height="64"></canvas><div id="dbody"><div id="dn"></div><div id="dt"></div><div id="dh">▼ SPACE / TALK to continue</div></div></div>
   <div id="hud">
-    <div id="loc">JACOB'S TOWN</div>
+    <div id="loc">SILKEBORG · Denmark</div>
     <div class="ctrl">ARROWS / WASD · SPACE interact</div>
-    <div id="sec">🔍 0/10 secrets</div>
+    <div id="clk" title="Local time where you are standing"></div>
+    <div id="sec">🔍 0/12 secrets</div>
   </div>
   <div id="so">
+    <canvas id="so-scene" width="168" height="48" aria-hidden="true"></canvas>
     <p class="kicker">An interactive portfolio</p>
     <h2>Jacob’s World</h2>
     <p class="tri"><b>Velkommen</b> · Welcome · ¡Bienvenido!</p>
-    <p>A little pixel world where everyone knows Jacob.<br><br>
-    Walk to a door and press <span class="hi">SPACE</span> (or <span class="hi">TALK</span> on mobile) to step inside.<br>
-    Find the <span class="hi">✈ airplane</span> and fly to Costa Rica.<br>
-    Talk to people, and poke at anything that glows.<br>
-    Hunt down all <span class="sec">10 hidden secrets</span>.</p>
+    <p>A little pixel world where everyone knows Jacob: from Silkeborg, Denmark, to San José, Costa Rica.</p>
+    <div class="tips">
+      <span><b>SPACE</b> / <b>TALK</b> to talk and open doors</span>
+      <span>Take the <b>✈ plane</b> to Costa Rica</span>
+      <span>Find all <b>12 secrets</b></span>
+    </div>
+    <p class="now">● In San José now · work permit from January 2027</p>
     <button id="sp">▶ Enter the world</button>
   </div>
-  <div id="win">✨ All 10 secrets found — ¡pura vida!</div>
+  <div id="toast"></div>
+  <div id="fin" role="dialog" aria-label="All secrets found"><div class="card">
+    <p class="kick">12 / 12 secrets</p>
+    <h3>Now you know Jacob.</h3>
+    <p>Danish teacher, learning designer and EU-project veteran, living in San José, with a work permit from January 2027. If you're hiring in education, culture or international cooperation, he'd love to hear from you.</p>
+    <div class="btns">
+      <a class="pri" href="mailto:grammgren@proton.me?subject=Hi%20Jacob">✉ Email Jacob</a>
+      <a href="https://wa.me/50664781824" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="../jacob-gramm-gren-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <button id="fin-x">Keep exploring</button>
+    </div>
+  </div></div>
   <div id="footer">
     Made with ♥ for <a href="https://grammgren.dk" target="_blank">grammgren.dk</a>
-    &nbsp;·&nbsp; Jacob Gramm Gren &nbsp;·&nbsp; Language teacher · Runner · Metal head · Author-in-progress &nbsp;·&nbsp; Denmark → Costa Rica 2026
+    &nbsp;·&nbsp; Jacob Gramm Gren &nbsp;·&nbsp; Language teacher · Runner · Metal head &nbsp;·&nbsp; San José · work permit from Jan 2027
   </div>
 </div>
   <div id="mbc">
@@ -124,8 +165,8 @@
   </div>
 
 <script>
-const CV=document.getElementById('rc'),X=CV.getContext('2d');
-const W=840,H=510;CV.width=W;CV.height=H;
+const CV=document.getElementById('rc');let X=CV.getContext('2d');
+const W=840,H=510;CV.width=W;CV.height=H;let RK=1;
 
 // Scale the entire game container to fill the window
 const GAME_W=840; // native canvas width
@@ -137,12 +178,16 @@ function scaleGame(){
   const hudH=document.getElementById('hud').offsetHeight;
   const footerH=document.getElementById('footer').offsetHeight;
   const extraH=titleH+hudH+footerH;
+  dBox.style.bottom=(hudH+footerH+10)+'px';
   const totalNativeH=H+extraH;
   // Scale to fit window, preserving aspect ratio
   const scaleX=window.innerWidth/GAME_W;
   const scaleY=window.innerHeight/totalNativeH;
   const scale=Math.min(scaleX,scaleY);
   container.style.transform=`scale(${scale})`;
+  // render the canvas at the real on-screen resolution so pixel text stays sharp
+  const rk=Math.max(1,Math.min(3,Math.round(scale*(window.devicePixelRatio||1))));
+  if(rk!==RK||CV.width!==W*rk){RK=rk;CV.width=W*rk;CV.height=H*rk;}
   // Centre it
   const scaledW=GAME_W*scale;
   const scaledH=totalNativeH*scale;
@@ -186,7 +231,8 @@ const EGGS=[
   {id:'passport',  x:620,y:360,found:false,icon:'✈️',name:'Worn Backpack',lines:["*A very well-travelled backpack*","Stickers: Spain, Argentina, Costa Rica, Denmark...","Both flags on the zip. 🇩🇰🇨🇷","✈️ Secret found: The Travel Backpack!"]},
   {id:'recipe',    x:195,y:180,found:false,icon:'🍳',name:'Grease-Stained Notebook',lines:["*A grease-stained notebook*","Recipes. In three languages.","'Smørrebrød variations' — 12 pages.","'DO NOT share the rye bread recipe' — underlined twice.","🍳 Secret found: The Secret Recipe Book!"]},
   {id:'guitar',    x:460,y:390,found:false,icon:'🎸',name:'Guitar Case',lines:["*A battered guitar case by the fountain*","Setlist: all Black Sabbath, all the time.","A Costa Rican flag sticker on the case. 🇨🇷","🎸 Secret found: The Secret Guitar!"]},
-  {id:'slotskroen',x:340,y:180,found:false,icon:'🍺',name:'Old Name Badge',lines:["*A faded name badge: SLOTSKROEN*","Before teaching, Jacob worked at this castle inn.","From serving guests to teaching them Danish. Full circle.","🍺 Secret found: The Slotskroen Badge!"]},
+  {id:'slotskroen',x:340,y:180,found:false,icon:'🍺',name:'Old Name Badge',lines:["*A faded name badge: SLOTSKROEN*","Slotskroen: one of Odense's classic pubs.","Jacob kept good company behind the bar there as a student.","From pouring beer to teaching grammar. Full circle.","🍺 Secret found: The Slotskroen Badge!"]},
+  {id:'eu',        x:300,y:296,found:false,icon:'🇪🇺',name:'Fat Ring Binder',lines:["*A ring binder labelled EU PROJECTS. It is heavy.*","Erasmus+. Creative Europe. European Solidarity Corps. NordPlus.","Applications written, budgets balanced, reports filed on time.","Six years at Snoghøj Folk High School, the last ones as vice principal.","Partners across Europe, the Baltics and Latin America.","🇪🇺 Secret found: The Funding Binder!"]},
   {id:'manuscript', x:530,y:390,found:false,icon:'📖',name:'Loose Manuscript Pages',lines:["*Pages flutter in the breeze...*","Chapter 1: 'Why grammar should feel like a game.'","Chapter 5: 'How to make Æ, Ø and Å unforgettable.'","A Post-it: 'For every student who said it was impossible.'","📖 Secret found: The Manuscript!"]},
 ];
 const OPEN={x:185,y:155,w:470,h:260};
@@ -336,28 +382,38 @@ function dCar(c,ts){
 
 const CR_NPCS=[
   {id:'abuela',  col:'#e67e22',skin:'#8B5E3C',name:'Abuela Rosario',x:250,y:220,tx:250,ty:220,spd:0.3,pt:120,
-   lines:["¡Bienvenido a San José, Jacob!","This is where Maria grew up. Our home.","He learned to make gallo pinto on his second visit.","Now he makes it better than my nephew. Don't tell my nephew.","🇨🇷 Welcome to the family, danish boy."]},
+   lines:["¡Bienvenido a San José, Jacob!","This is where Maria grew up. Our home.","He moved here in 2026. Gallo pinto every morning since.","Now he makes it better than my nephew. Don't tell my nephew.","🇨🇷 Welcome to the family, danish boy."]},
   {id:'tio',     col:'#2980b9',skin:'#7A4A2A',name:'Tío Rodrigo',  x:560,y:230,tx:560,ty:230,spd:0.5,pt:80,
-   lines:["Jacob! You made it back!","Every time he visits he brings Black Sabbath vinyls.","I didn't know what to think. Now I think: brilliant.","We watch football together. He cheers for Denmark. I forgive him.","¡Pura vida, hermano!"]},
+   lines:["Jacob! Mi vecino now. He lives here!","He brought Black Sabbath vinyls in his suitcase. In his SUITCASE.","I didn't know what to think. Now I think: brilliant.","We watch football together. He cheers for Denmark. I forgive him.","¡Pura vida, hermano!"]},
   {id:'maria_sj',col:'#e91e8c',skin:'#8B5E3C',heart:true,name:'Maria Del Mar',x:390,y:370,tx:390,ty:370,spd:0.4,pt:90,
-   lines:["¡Hola! Welcome to my city — San José!","Jacob loves it here. The food, the chaos, the warmth.","My family adopted him immediately. As expected.","He takes the bus like a local now. Almost.","Want to go to Puerto Viejo? Check the booth in the plaza! 🌴"]},
+   lines:["¡Hola! Welcome to my city — San José!","Jacob loves it here. The food, the chaos, the warmth.","My family adopted him immediately. As expected.","He lives here now, and takes the bus like a local. Almost.","Want to go to Puerto Viejo? Check the booth in the plaza! 🌴"]},
   {id:'prima',   col:'#e74c3c',skin:'#8B5E3C',name:'Prima Valentina',x:300,y:250,tx:300,ty:250,spd:0.7,pt:60,
    lines:["Oh! You must know Jacob!","He tried casado for the first time here. His reaction?","He went quiet. Then: 'This is the best thing I've ever eaten.'","He then asked for the recipe. In Spanish. Badly.","We still talk about it. ❤️"]},
   {id:'vecino_sj',col:'#27ae60',skin:'#6B4226',name:'Don Gerardo',  x:470,y:255,tx:470,ty:255,spd:0.35,pt:110,
-   lines:["I have lived on this street for forty years.","That Danish fellow visits every year with Maria.","Always polite. Always running. Always with those headphones.","One morning I asked: 'What are you listening to?'","He showed me. Heavy metal. I was not prepared."]},
+   lines:["I have lived on this street for forty years.","That Danish fellow moved in with Maria in 2026.","Always polite. Always running. Always with those headphones.","One morning I asked: 'What are you listening to?'","He showed me. Heavy metal. I was not prepared."]},
 ];
 const CR_OPEN={x:190,y:150,w:460,h:360};
+// standing characters in San José
+CR_NPCS.push(
+  {id:'usher',col:'#7a2a8a',skin:'#9a6a44',name:'Usher Lucía',x:736,y:578,tx:736,ty:578,spd:0,pt:0,
+   lines:["¡Buenas! This is the Teatro Nacional, opened in 1897.","Jacob sat on the board of Danmarks Teaterforeninger, 2019–2022.","Theatre associations all over Denmark, working with the Ministry of Culture.","He asked me about our programme for schools. In Spanish. Twice.","Culture people always find each other. ¡Pura vida!"]},
+  {id:'toucan',name:'Pepe the Toucan',x:572,y:164,tx:572,ty:164,spd:0,pt:0,isBird:true,
+   lines:["*The toucan tilts its enormous beak at you.*","Krrr-rrk.","Jacob says 'hej' to me every morning. I do not say 'hej' back.","I have heard him practise Spanish verbs on the way to the bus.","Subjuntivo: 6/10. Improving. Krrk."]}
+);
+const JOB_BOARD={x:556,y:318,w:50,h:34,name:'Bolsa de Empleo',isSign:true,
+  lines:["📌 BOLSA DE EMPLEO · San José","🇩🇰 Jacob Gramm Gren: Danish teacher & educator","🎓 State-certified (SDU 2024-26), a decade in adult education","🧭 Teaching · learning design · cultural exchange · international cooperation","🗣 Danish native · English near-native · Spanish growing every day","🗓 Costa Rican work permit from January 2027, onsite or online","✉ grammgren@proton.me · WhatsApp +506 6478 1824"]};
 const CR_EGGS=[
-  {id:'sj_coffee',  x:580,y:390,found:false,icon:'☕',name:'Tiny Coffee Cup',lines:["*A very small, very strong coffee...*","San José café culture is no joke.","Jacob drinks three of these a day when visiting.","He calls it 'espresso'. Ticos call it 'café chorreado'.","☕ Secret found: The Coffee Ritual!"]},
+  {id:'sj_permit',  x:478,y:322,found:false,icon:'📄',name:'Official Envelope',lines:["*An envelope stamped DIRECCIÓN GENERAL DE MIGRACIÓN*","Inside: Jacob's work permit paperwork.","Valid from January 2027. He has read it eleven times.","Translation: he can start a job in Costa Rica in January.","📄 Secret found: The Work Permit!"]},
+  {id:'sj_coffee',  x:580,y:390,found:false,icon:'☕',name:'Tiny Coffee Cup',lines:["*A very small, very strong coffee...*","San José café culture is no joke.","Jacob drinks three of these a day. He lives here now. It shows.","He calls it 'espresso'. Ticos call it 'café chorreado'.","☕ Secret found: The Coffee Ritual!"]},
   {id:'sj_gallo',   x:220,y:400,found:false,icon:'🍳',name:'Gallo Pinto Recipe',lines:["*A handwritten recipe card...*","Abuela Rosario's gallo pinto. In Spanish.","Jacob spent an entire afternoon copying this out.","His version uses Danish butter. Controversial. Delicious.","🍳 Secret found: The Secret Gallo Pinto!"]},
-  {id:'pv_brochure', x:360,y:210,found:false,icon:'🌴',name:'Puerto Viejo Brochure',lines:["*A sun-faded travel brochure*","PUERTO VIEJO DE TALAMANCA","Caribbean coast. Chocolate. Waves. Pure jungle.","'We go every trip', Maria says. 'Jacob cries a little.'","Jacob: 'I do not cry.' (He cries a little.)","🌴 Secret found: The Puerto Viejo Dream!"]},
+  {id:'pv_brochure', x:360,y:210,found:false,icon:'🌴',name:'Puerto Viejo Brochure',lines:["*A sun-faded travel brochure*","PUERTO VIEJO DE TALAMANCA","Caribbean coast. Chocolate. Waves. Pure jungle.","'We go every chance we get,' Maria says. 'Jacob cries a little.'","Jacob: 'I do not cry.' (He cries a little.)","🌴 Secret found: The Puerto Viejo Dream!"]},
 ];
 const WNPCS=[
   {id:'freya',col:'#ff5722',name:'Student Freya',x:240,y:215,tx:240,ty:215,spd:0.5,pt:120,lines:["Hej! Jacob taught me Danish for two years.","I went from zero to holding a job interview — in Danish!","He has this way of making grammar feel like a game.","My favourite trick: he acts out every sentence. Every. One.","10/10. No notes. Hire him immediately. 🇩🇰"]},
-  {id:'hanne',col:'#9c27b0',name:'Colleague Hanne',x:490,y:230,tx:490,ty:230,spd:0.4,pt:90,lines:["I've worked alongside Jacob at UCplus Dansk for years.","His lesson plans are ridiculously thorough.","Students actually look forward to Mondays because of him.","That's basically a superpower.","Also he always brings good coffee. Important."]},
+  {id:'hanne',col:'#9c27b0',name:'Colleague Hanne',x:490,y:230,tx:490,ty:230,spd:0.4,pt:90,lines:["I worked alongside Jacob at UCplus Dansk from 2023.","His lesson plans are ridiculously thorough.","Students actually look forward to Mondays because of him.","That's basically a superpower.","Also he always brings good coffee. Important."]},
   {id:'klaus',col:'#e91e63',name:'Gym Bro Klaus',x:560,y:300,tx:560,ty:300,spd:0.7,pt:60,lines:["Okay so Jacob walks in, headphones on, Black Sabbath blasting.","Sets up his programme, doesn't waste a single minute.","Strength work first, then sometimes goes for a run AFTER.","After! A full strength session! Who does that?!","The answer is Jacob. Jacob does that."]},
   {id:'mette',col:'#4caf50',name:'Runner Mette',x:460,y:370,tx:460,ty:370,spd:0.9,pt:50,lines:["I invited Jacob to our running club two years ago.","Big mistake for my self-esteem. Great for my fitness.","He runs long distances with this weird serene expression.","Like he's solving Danish grammar in his head mid-run.","He probably is. Honestly, respect. 🏃"]},
-  {id:'mayor',col:'#aa44cc',name:'Mayor Søren',x:340,y:330,tx:340,ty:330,spd:0.3,pt:150,lines:["Ah, a visitor! Welcome to Jacob's Town!","I am Mayor Søren, elected four times running.","Jacob is our most celebrated resident.","Speaks Danish, English AND Spanish. Teaches the first one.","We put him on a mural. He asked us to repaint it. We didn't."]},
+  {id:'mayor',col:'#aa44cc',name:'Mayor Søren',x:340,y:330,tx:340,ty:330,spd:0.3,pt:150,lines:["Ah, a visitor! Welcome to Silkeborg. We call it Jacob's Town.","I am Mayor Søren, elected four times running.","Jacob is our most celebrated resident.","Danish native, English near-native, Spanish growing daily.","We put him on a mural. He asked us to repaint it. We didn't."]},
   {id:'bente',col:'#ff9800',name:'Coach Bente',x:580,y:240,tx:580,ty:240,spd:0.5,pt:100,lines:["I've coached a lot of athletes over the years.","Jacob's discipline is genuinely rare.","He sets a goal, builds a plan, and just... sticks to it.","No drama, no excuses. Just consistent, quiet progress.","That kind of person is gold. In the gym and the classroom."]},
   {id:'prof', col:'#3399ff',name:'Prof. Nielsen',x:280,y:365,tx:280,ty:365,spd:0.35,pt:180,lines:["Jacob finished his SDU postgrad in 2026.","'Underviser i dansk som andetsprog for voksne' — 2024-2026.","That sits on top of a decade of teaching experience.","In class he asks the questions no one else thinks to ask.","The kind of student who makes you a better teacher."]},
   {id:'cat', col:'#ff9800',name:'Mochi the Cat',x:370,y:285,tx:370,ty:285,spd:1.1,pt:40,isAnimal:true,lines:["Mrrrow.","I live here. Jacob feeds me sardines on Fridays.","He once sang Paranoid by Black Sabbath while cooking rice.","It was... actually fine? The rice was good too.","3.5 out of 5 stars. Would be fed by again."]},
@@ -420,14 +476,16 @@ function intBlocked(px,py,sid){
 }
 function interact(){
   if(dlgOpen){advDlg();return;}
+  if(scene==='flight'){if(flight)flight.t=1;return;}
   if(scene==='town'){
     for(const b of BLDS){if(!INTERIORS[b.id])continue;if(ov(P.x,P.y,P.w,P.h,b.doorZone.x,b.doorZone.y,b.doorZone.w,b.doorZone.h)){fadeStart(b.id);return;}}
-    if(ov(P.x,P.y,P.w,P.h,AIRPLANE.zone.x,AIRPLANE.zone.y,AIRPLANE.zone.w,AIRPLANE.zone.h)){fadeStart('costarica');return;}
+    if(ov(P.x,P.y,P.w,P.h,AIRPLANE.zone.x,AIRPLANE.zone.y,AIRPLANE.zone.w,AIRPLANE.zone.h)){startFlight('costarica');return;}
     for(const e of EGGS){if(e.found)continue;if(d2(P.x+P.w/2,P.y+P.h/2,e.x+9,e.y+9)<38*38){openDlg({...e,isEgg:true});return;}}
     for(const n of WNPCS){if(d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)<36*36){openDlg(n);return;}}
   }else if(scene==='costarica'){
     for(const b of CR_BLDS){if(!INTERIORS[b.id])continue;if(ov(P.x,P.y,P.w,P.h,b.doorZone.x,b.doorZone.y,b.doorZone.w,b.doorZone.h)){fadeStart(b.id);return;}}
-    if(ov(P.x,P.y,P.w,P.h,CR_AIRPORT.zone.x,CR_AIRPORT.zone.y,CR_AIRPORT.zone.w,CR_AIRPORT.zone.h)){fadeStart('town');return;}
+    if(ov(P.x,P.y,P.w,P.h,CR_AIRPORT.zone.x,CR_AIRPORT.zone.y,CR_AIRPORT.zone.w,CR_AIRPORT.zone.h)){startFlight('town');return;}
+    if(d2(P.x+P.w/2,P.y+P.h/2,JOB_BOARD.x+25,JOB_BOARD.y+17)<44*44){openDlg(JOB_BOARD);return;}
     for(const e of CR_EGGS){if(e.found)continue;if(d2(P.x+P.w/2,P.y+P.h/2,e.x+9,e.y+9)<38*38){openDlg({...e,isEgg:true,isCREgg:true});return;}}
     for(const n of CR_NPCS){if(d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)<36*36){openDlg(n);return;}}
   }else{
@@ -442,15 +500,19 @@ function fadeStart(t){if(fading)return;fading=true;fadeDir=1;fadeTgt=t;fadeA=0;}
 const SJ_IDS=new Set(['sj_choco','sj_family','sj_mercado','sj_theater']);
 function fadeDone(){
   const prevScene=scene;
-  scene=fadeTgt;
-  if(scene==='town'){P.x=220;P.y=210;P.dir=0;window._lastWorld='town';}
-  else if(scene==='costarica'){P.x=420;P.y=390;P.dir=0;window._lastWorld='costarica';}
-  else{const s=INTERIORS[scene];P.x=s.pS.x;P.y=s.pS.y;P.dir=0;}
   fadeDir=-1;
-  if(scene==='town')locEl.textContent="JACOB'S TOWN";
+  if(fadeTgt==='__flight'){scene='flight';flight.t=0;locEl.textContent=flight.to==='costarica'?'✈ CPH → SJO':'✈ SJO → CPH';updateClock();return;}
+  scene=fadeTgt;
+  const door=[...BLDS,...CR_BLDS].find(b=>b.id===prevScene);
+  if(door&&(scene==='town'||scene==='costarica')){P.x=door.dX+door.dW/2-P.w/2;P.y=door.y+door.h+6;P.dir=0;}
+  else if(scene==='town'){P.x=AIRPLANE.x+AIRPLANE.w/2-P.w/2;P.y=AIRPLANE.y-30;P.dir=1;}
+  else if(scene==='costarica'){P.x=CR_AIRPORT.x+CR_AIRPORT.w/2-P.w/2;P.y=CR_AIRPORT.y-34;P.dir=1;}
+  else{const s=INTERIORS[scene];P.x=s.pS.x;P.y=s.pS.y;P.dir=0;}
+  if(scene==='town'||scene==='costarica'){window._lastWorld=scene;if(prevScene==='flight')toast(scene==='costarica'?'🇨🇷 <b>¡Pura vida!</b> Welcome to San José':'🇩🇰 <b>Velkommen hjem</b> to Silkeborg');}
+  if(scene==='town')locEl.textContent='SILKEBORG · Denmark';
   else if(scene==='costarica')locEl.textContent='🇨🇷 SAN JOSÉ · Costa Rica';
   else locEl.textContent=INTERIORS[scene].name;
-  updateCam();
+  updateCam();updateClock();
 }
 function updateCam(){
   if(scene==='costarica'){camX=Math.max(0,Math.min(P.x+P.w/2-W/2,CRW-W));camY=Math.max(0,Math.min(P.y+P.h/2-H/2,CRH-H));return;}
@@ -479,14 +541,14 @@ function updateNpcs(ts){
     }
   }
 }
-function openDlg(n){dlgNpc=n;dlgIdx=0;dlgOpen=true;dName.textContent=n.name;dBox.style.display='block';typeIt(n.lines[0]);}
-function typeIt(t){clearInterval(typTmr);typFull=t;typPos=0;dText.textContent='';typTmr=setInterval(()=>{if(typPos<typFull.length)dText.textContent+=typFull[typPos++];else clearInterval(typTmr);},24);}
+function openDlg(n){dlgNpc=n;dlgIdx=0;dlgOpen=true;dName.textContent=n.name;dBox.style.display='flex';drawPortrait(n);typeIt(n.lines[0]);}
+function typeIt(t){clearInterval(typTmr);typFull=t;typPos=0;dText.textContent='';const seed=dlgNpc?dlgNpc.name.length:0;typTmr=setInterval(()=>{if(typPos<typFull.length){const ch=typFull[typPos++];dText.textContent+=ch;if(ch!==' ')blip(seed);}else clearInterval(typTmr);},24);}
 function advDlg(){
   if(typPos<typFull.length){clearInterval(typTmr);dText.textContent=typFull;typPos=typFull.length;return;}
   dlgIdx++;
   if(dlgIdx>=dlgNpc.lines.length){
-    if(dlgNpc.isEgg){const e=EGGS.find(e=>e.id===dlgNpc.id);if(e&&!e.found){e.found=true;secretsFound++;secEl.textContent=`🔍 ${secretsFound}/10 secrets`;if(secretsFound===10)showWin();}}
-    if(dlgNpc.isCREgg){const e=CR_EGGS.find(e=>e.id===dlgNpc.id);if(e&&!e.found){e.found=true;secretsFound++;secEl.textContent=`🔍 ${secretsFound}/10 secrets`;if(secretsFound===10)showWin();}}
+    if(dlgNpc.isEgg){const e=EGGS.find(e=>e.id===dlgNpc.id);if(e&&!e.found){e.found=true;foundSecret();}}
+    if(dlgNpc.isCREgg){const e=CR_EGGS.find(e=>e.id===dlgNpc.id);if(e&&!e.found){e.found=true;foundSecret();}}
     dlgOpen=false;dBox.style.display='none';dlgNpc=null;return;
   }
   typeIt(dlgNpc.lines[dlgIdx]);
@@ -510,12 +572,30 @@ function f_sofa(it){fShadow(it);X.fillStyle=it.c||'#cc4400';X.fillRect(it.x,it.y
 function f_rug(it){X.fillStyle=it.c||'#7a3a3a';X.fillRect(it.x,it.y,it.w,it.h);X.strokeStyle=it.edge||'#a85a5a';X.lineWidth=4;X.strokeRect(it.x+3,it.y+3,it.w-6,it.h-6);X.strokeStyle='rgba(255,255,255,0.10)';X.lineWidth=1;X.strokeRect(it.x+9,it.y+9,it.w-18,it.h-18);}
 
 // ── ROOM RENDERER ────────────────────────────────────────────────────────────
+function roomWindows(ts){
+  const reg=regionOf(scene),n=nightOf(reg),snow=reg==='dk'&&SEASON==='winter';
+  const top=n>0.6?'#0e1838':reg==='cr'?'#5ab0e8':snow?'#9ab4c8':'#7ec0e8',bot=n>0.6?'#24305a':reg==='cr'?'#bfe6ff':snow?'#dde8f0':'#cfe9f7';
+  for(const wx of [104,404,704]){
+    X.fillStyle='#14101c';X.fillRect(wx-2,6,36,34);
+    const g=X.createLinearGradient(0,8,0,38);g.addColorStop(0,top);g.addColorStop(1,bot);X.fillStyle=g;X.fillRect(wx,8,32,30);
+    if(reg==='cr'&&n<0.6){X.fillStyle='#2a8a3a';X.fillRect(wx,30,32,8);X.fillStyle='#1e6a2a';X.fillRect(wx+4,24,6,14);X.fillRect(wx+20,27,8,11);}
+    if(snow){X.fillStyle='#f4f8fb';X.fillRect(wx,33,32,5);X.fillStyle='rgba(255,255,255,0.9)';for(let k=0;k<6;k++){const fy=8+((ts*0.02+k*11+wx)%30),fx=wx+((k*7+wx)%30);X.fillRect(fx,fy,1,1);}}
+    if(n>0.6){X.fillStyle='#fffbe0';X.fillRect(wx+24,12,3,3);X.fillStyle='rgba(255,255,255,0.7)';X.fillRect(wx+6,14,1,1);X.fillRect(wx+15,10,1,1);}
+    X.fillStyle='#e8dcc0';X.fillRect(wx+15,8,2,30);X.fillRect(wx,22,32,2);
+    X.fillStyle='#14101c';X.fillRect(wx-4,38,40,4);X.fillStyle='#c8b08a';X.fillRect(wx-3,38,38,3);
+  }
+}
+function roomLight(){
+  const g=X.createRadialGradient(W/2,H*0.42,40,W/2,H*0.42,W*0.62);
+  g.addColorStop(0,'rgba(255,214,150,0.10)');g.addColorStop(1,'rgba(20,10,0,0.28)');X.fillStyle=g;X.fillRect(0,0,W,H);
+}
 function drawRoom(r,ts){
   const th=r.th;
   X.fillStyle=th.f1;X.fillRect(0,ROOM_FT,W,ROOM_FB-ROOM_FT);
   for(let fy=ROOM_FT;fy<ROOM_FB;fy+=24)for(let fx=0;fx<W;fx+=28){if((Math.floor(fy/24)+Math.floor(fx/28))%2===0){X.fillStyle=th.f2;X.fillRect(fx,fy,28,24);}}
   // back wall
   X.fillStyle=th.wt;X.fillRect(0,0,W,ROOM_FT);X.fillStyle='rgba(0,0,0,0.32)';X.fillRect(0,0,W,ROOM_FT);X.fillStyle=th.trim;X.fillRect(0,ROOM_FT-4,W,4);
+  roomWindows(ts);
   // side wall shadows
   X.fillStyle='rgba(0,0,0,0.12)';X.fillRect(0,ROOM_FT,9,ROOM_FB-ROOM_FT);X.fillRect(W-9,ROOM_FT,9,ROOM_FB-ROOM_FT);
   // rugs first (floor layer)
@@ -551,7 +631,7 @@ const INTERIORS={
     items:[
       {t:'board',x:40,y:58,w:430,h:82,c:'#1e3d2a',frame:'#8a6a40',title:'DANSK 101',tc:'#f4f0d0',lines:['Hej = Hello','Tak = Thank you','Hvad hedder du?']},
       {t:'display',x:498,y:58,w:140,h:82,c:'#24482f',accent:'#cc9900',title:'\u00c6 \u00d8 \u00c5',tc:'#ffe08a',lines:['the danish trio','master these','sound like a local']},
-      {t:'display',x:668,y:58,w:148,h:82,c:'#102433',accent:'#4488cc',title:'DK \u00b7 CR',tc:'#8fd0ff',lines:['teaches danish','works abroad','onsite / remote']},
+      {t:'display',x:668,y:58,w:148,h:82,c:'#102433',accent:'#4488cc',title:'DANSK PLUS',tc:'#8fd0ff',lines:['his grammar app','13 topics · ai tutor','du2 / du3 training']},
       {t:'shelf',x:14,y:172,w:74,h:150,title:'GRAMMAR',pal:['#cc3333','#2244aa','#22882a','#884422','#662288','#cc8822','#116688']},
       {t:'shelf',x:752,y:172,w:74,h:150,title:'READERS',pal:['#aa3344','#3355aa','#33aa55','#cc8833','#7744aa']},
       {t:'desk',x:34,y:362,w:150,h:40,c:'#8a5520',title:'TEACHER'},
@@ -561,7 +641,7 @@ const INTERIORS={
     npcs:[
       {id:'s1',x:196,y:240,col:'#ff5722',name:'Student Freya',lines:["Jacob taught me Danish from scratch.","Two years later I aced my PD3 exam.","His secret? He makes you laugh while you learn.","I still use his weird voice for every grammar rule.","Best. Teacher. Ever. \ud83c\udde9\ud83c\uddf0"]},
       {id:'s2',x:556,y:240,col:'#9c27b0',name:'Colleague Hanne',lines:["I share a staffroom with Jacob.","He rewrites his lesson plans every semester. Every one.","'It should feel fresh for the students,' he says.","Meanwhile I've used mine since 2016.","Slightly annoying. Mostly inspiring."]},
-      {id:'ss',x:380,y:182,col:null,name:'Blackboard',isSign:true,lines:["\ud83d\udccb Jacob Gramm Gren","\ud83c\udde9\ud83c\uddf0 Danish Teacher \u2014 a decade of experience","\ud83d\udccd Sprogkonsulent @ UCplus Dansk 2023-26","\ud83c\udfeb Prev: Scenekunsthojskolen Snoghoj","\ud83c\udf93 SDU \u2014 Dansk som Andetsprog 2024-26","\u270d\ufe0f Writing language learning books","\ud83c\udf0d Speaks English & Spanish fluently"]}
+      {id:'ss',x:380,y:182,col:null,name:'Blackboard',isSign:true,lines:["\ud83d\udccb Jacob Gramm Gren","\ud83c\udde9\ud83c\uddf0 Danish Teacher \u2014 a decade of experience","\ud83d\udccd Sprogkonsulent @ UCplus Dansk 2023-26","\ud83c\udfeb Snoghøj Folk High School 2016-22 (vice principal)","\ud83c\udf93 SDU \u2014 Dansk som Andetsprog 2024-26","\u270d\ufe0f Writing language learning books","\ud83d\udcf1 Built Dansk Plus, a Danish-grammar app","\ud83c\udf0d Danish · English · Spanish (growing)"]}
     ]},
   gym:{name:"JACOB'S GYM",eX:280,pS:{x:280,y:210},
     th:{f1:'#1d1d1d',f2:'#242424',wt:'#141414',wf:'#1c1c1c',trim:'#cc2222'},
@@ -585,18 +665,18 @@ const INTERIORS={
     th:{f1:'#d4b870',f2:'#c8aa60',wt:'#8a5a00',wf:'#5a3c10',trim:'#c8a040'},
     items:[
       {t:'counter',x:300,y:58,w:240,h:48,c:'#8b6f47',title:'RECEPTION',tc:'#ffffff'},
-      {t:'display',x:40,y:58,w:200,h:64,c:'#1a1407',accent:'#c8a040',title:'\u2605 HIRE HIM \u2605',tc:'#f4d06a',lines:['most celebrated','resident of','jacobs town']},
+      {t:'display',x:40,y:58,w:200,h:64,c:'#1a1407',accent:'#c8a040',title:'\u2605 HIRE HIM \u2605',tc:'#f4d06a',lines:['open to work','from january','2027']},
       {t:'display',x:600,y:58,w:216,h:64,c:'#101828',accent:'#2244aa',title:'grammgren.dk',tc:'#6aa8ff',lines:['danish teacher','dansk plus app','books in progress']},
       {t:'shelf',x:14,y:172,w:74,h:150,title:'ARCHIVE',pal:['#8b0000','#00308f','#006400','#4b0082','#8b4513','#1a5276','#7d6608']},
       {t:'shelf',x:752,y:172,w:74,h:150,title:'RECORDS',pal:['#7d2030','#203a7d','#207d3a','#7d6020','#5a2080']},
-      {t:'display',x:34,y:360,w:170,h:62,c:'#2a2210',accent:'#c8a040',title:'JACOB',tc:'#f4d06a',lines:['speaks 3 languages','teaches danish','runs marathons']},
-      {t:'display',x:636,y:360,w:170,h:62,c:'#152433',accent:'#4488cc',title:'DK \u2192 CR',tc:'#8fd0ff',lines:['denmark','to costa rica','2026']},
+      {t:'display',x:34,y:360,w:170,h:62,c:'#0a1a3a',accent:'#f4d06a',title:'EU PROJECTS',tc:'#f4d06a',lines:['erasmus+ · nordplus','creative europe','solidarity corps']},
+      {t:'display',x:636,y:360,w:170,h:62,c:'#152433',accent:'#4488cc',title:'SAN JOSÉ',tc:'#8fd0ff',lines:['home since 2026','work permit','from jan 2027']},
       {t:'rug',x:300,y:200,w:240,h:148,c:'#5a4a2a',edge:'#8a7040'},
     ],
     npcs:[
       {id:'t1',x:196,y:248,col:'#9c27b0',name:'Mayor Soren',lines:["Ah, you've made it to Town Hall!","I had Jacob's portrait commissioned for the entrance.","He said it was 'unnecessary'. We hung it anyway.","The seal on the wall says HIRE HIM. I had it minted.","This town literally runs on Jacob energy."]},
       {id:'t2',x:556,y:248,col:'#3399ff',name:'Librarian Dorte',lines:["See that sign? It's grammgren.dk.","Everything about Jacob is on there — his work, his CV.","He is writing language-education books. Slowly. Properly.","He has this gift \u2014 he writes like he teaches.","Warm, precise, and very, very Danish."]},
-      {id:'ts',x:380,y:178,col:null,name:'Notice Board',isSign:true,lines:["\ud83d\udccc JACOB GRAMM GREN","\ud83d\udcbc Sprogkonsulent @ UCplus Dansk 2023-26","\ud83d\udcf1 Creator of Dansk Plus \u00b7 danskplus.dk","\ud83c\udf93 SDU \u2014 Dansk som Andetsprog (2024-26)","\ud83c\udfc3 Endurance runner  \ud83c\udfcb Strength trainer","\ud83c\udfb5 Heavy metal vinyl collector (200+)","\u270d\ufe0f Aspiring author \u2014 language education books","\ud83d\udcec grammgren.dk"]}
+      {id:'ts',x:380,y:178,col:null,name:'Notice Board',isSign:true,lines:["\ud83d\udccc JACOB GRAMM GREN","\ud83d\udcbc Sprogkonsulent @ UCplus Dansk 2023-26","\ud83d\udcf1 Creator of Dansk Plus \u00b7 danskplus.dk","\ud83c\udf93 SDU \u2014 Dansk som Andetsprog (2024-26)","\ud83c\udfc3 Endurance runner  \ud83c\udfcb Strength trainer","\ud83c\udfb5 Heavy metal vinyl collector (200+)","\u270d\ufe0f Aspiring author \u2014 language education books","\ud83c\uddea\ud83c\uddfa EU projects: Erasmus+, Creative Europe, ESC, NordPlus","\ud83c\udde8\ud83c\uddf7 San José · work permit from January 2027","\ud83d\udcec grammgren.dk"]}
     ]},
   club:{name:'RUNNING CLUB \u00b7 Loberhjornet',eX:280,pS:{x:280,y:210},
     th:{f1:'#13301a',f2:'#0f2716',wt:'#0b1f10',wf:'#10240f',trim:'#ff8800'},
@@ -612,7 +692,7 @@ const INTERIORS={
     ],
     npcs:[
       {id:'r1',x:196,y:250,col:'#4caf50',name:'Runner Mette',lines:["Welcome to Loberhjornet!","Jacob joined two years ago and became the benchmark.","Everyone paces themselves against him now.","He doesn't know this. Please don't tell him.","His head is already the right size."]},
-      {id:'r2',x:556,y:250,col:'#ff88aa',skin:'#8B5E3C',heart:true,name:'Maria Del Mar',lines:["Hola! I'm Maria. Jacob's partner.","He ran every morning in Costa Rica too.","Puerto Viejo. 6am. Waves. Humidity.","I joined once. ONCE.","He writes about it better than he describes it. grammgren.dk. \ud83c\udde8\ud83c\uddf7"]},
+      {id:'r2',x:556,y:250,col:'#ff88aa',skin:'#8B5E3C',heart:true,name:'Maria Del Mar',lines:["Hola! I'm Maria. Jacob's partner.","He ran every morning in Costa Rica too.","Puerto Viejo. 6am. Waves. Humidity.","I joined once. ONCE.","Now we live in San José, and he still runs at 6am. \ud83c\udde8\ud83c\uddf7"]},
       {id:'rs',x:380,y:180,col:null,name:'Trophy Cabinet',isSign:true,lines:["\ud83c\udfc6 CLUB ACHIEVEMENTS","\ud83c\udfc3 Jacob: most consistent member 3 years","\ud83d\udccf Speciality: long-distance endurance","\ud83e\udde0 Known for: eerie mid-run calm","\ud83c\udf0d Also runs in: Costa Rica, Spain, wherever","\ud83e\udd47 Awards: too many, alphabetically"]}
     ]},
   vinyl:{name:"RECORD SHOP \u00b7 Jaakses Kaelder",eX:280,pS:{x:280,y:210},
@@ -636,7 +716,7 @@ const INTERIORS={
     items:[
       {t:'counter',x:40,y:58,w:200,h:46,c:'#6a3808',title:'KITCHEN',tc:'#ffe8c0'},
       {t:'shelf',x:300,y:58,w:200,h:62,title:'BOARD GAMES',pal:['#cc3333','#3355cc','#22aa44','#cc6600','#882299','#228888']},
-      {t:'display',x:560,y:58,w:256,h:62,c:'#101828',accent:'#2244aa',title:'grammgren.dk',tc:'#6aa8ff',lines:['portfolio \u00b7 cv','denmark to costa rica','warm + very danish']},
+      {t:'display',x:560,y:58,w:256,h:62,c:'#101828',accent:'#2244aa',title:'grammgren.dk',tc:'#6aa8ff',lines:['portfolio \u00b7 cv','silkeborg to san josé','warm + very danish']},
       {t:'plant',x:18,y:300,w:62,h:62},
       {t:'display',x:700,y:178,w:126,h:96,c:'#1a0a00',accent:'#6a3010',title:'\ud83c\udf31 MENU',tc:'#88cc44',lines:['havregrod+baer','linsesuppe','hyggepinto','rugbrod+avo']},
       {t:'table',x:160,y:248,w:84,h:52,flag:'dk'},
@@ -645,7 +725,7 @@ const INTERIORS={
     ],
     npcs:[
       {id:'c1',x:118,y:212,col:'#ff8800',name:'Chef Ingrid',lines:["Jacob cooks here on Thursday evenings.","He brings his recipe notebook \u2014 the 3-language one.","Last week: Danish rye bread with Costa Rican black beans.","It sounds wrong. It tastes incredible.","He called it 'hyggepinto'. It's now on the menu."]},
-      {id:'c2',x:650,y:330,col:'#44aa44',name:'Blogger Birgit',lines:["Have you seen grammgren.dk?","That is where Jacob keeps his work and his CV.","He is writing language-education books too. Actual books.","He writes like he teaches \u2014 warm, precise, very Danish.","Maria Del Mar says he starts drafting on the plane home."]},
+      {id:'c2',x:650,y:330,col:'#44aa44',name:'Blogger Birgit',lines:["Have you seen grammgren.dk?","That is where Jacob keeps his work and his CV.","He is writing language-education books too. Actual books.","He writes like he teaches \u2014 warm, precise, very Danish.","Maria Del Mar says he drafts chapters on the San José bus."]},
       {id:'cs',x:400,y:150,col:null,name:'Menu Board',isSign:true,lines:["\u2615 TODAY'S SPECIALS","\ud83e\udd6a Smorrebrod (Jacob's recipe \u2014 classified)","\ud83c\udf73 Hyggepinto (Danish-Costa Rican fusion)","\ud83c\udf31 Plant-Based Tuesday \u2014 athlete fuel edition","\ud83c\udfb2 Board Game Thursdays \u2014 all welcome","\ud83c\udfb5 Heavy Metal Fridays \u2014 earplugs provided"]}
     ]},
   sj_choco:{name:'CAFE BRITT \u00b7 Chocolate & Coffee',eX:280,pS:{x:280,y:210},
@@ -661,8 +741,8 @@ const INTERIORS={
       {t:'table',x:368,y:336,w:84,h:52,plate:'#3a1500'},
     ],
     npcs:[
-      {id:'britt1',x:118,y:212,col:'#8b4513',skin:'#8B5E3C',name:'Barista Diego',lines:["\u00a1Bienvenidos! Welcome to Cafe Britt!","Jacob discovered cafe chorreado on his first visit.","He tried to order 'filter coffee'. We understood. Eventually.","Now he orders correctly. In Spanish. Mostly.","He takes 2kg of beans home every trip. Every. Trip."]},
-      {id:'britt2',x:650,y:330,col:'#cc7700',skin:'#7A4A2A',name:'Guide Mariana',lines:["We run tours to the cacao farms!","Jacob joined the Puerto Viejo chocolate tour last year.","He took notes. With a pen. In a notebook.","'For the blog,' he said. grammgren.dk has a whole piece about it.","Best student tourist I've ever had. Very thorough."]},
+      {id:'britt1',x:118,y:212,col:'#8b4513',skin:'#8B5E3C',name:'Barista Diego',lines:["\u00a1Bienvenidos! Welcome to Cafe Britt!","Jacob discovered café chorreado years ago.","He tried to order 'filter coffee'. We understood. Eventually.","Now he orders correctly. In Spanish. Mostly.","Now that he lives here, he just comes in every morning. Every. Morning."]},
+      {id:'britt2',x:650,y:330,col:'#cc7700',skin:'#7A4A2A',name:'Guide Mariana',lines:["We run tours to the cacao farms!","Jacob joined the Puerto Viejo chocolate tour.","He took notes. With a pen. In a notebook.","'Teachers never stop learning,' he said. Then he asked about the Spanish word for every tool.","Best student tourist I've ever had. Very thorough."]},
       {id:'bs',x:400,y:150,col:null,name:'Chalkboard',isSign:true,lines:["\u2615 CAFE BRITT \u00b7 San Jose","\ud83c\udf6b 100% Costa Rican cacao","\ud83c\udf31 Farm-to-bar chocolate","\ud83c\udf34 Tours to Puerto Viejo available","\u2708\ufe0f Ships worldwide \u2014 including Denmark!"]}
     ]},
   sj_family:{name:"LA CASA \u00b7 Familia de Maria",eX:280,pS:{x:280,y:210},
@@ -679,43 +759,115 @@ const INTERIORS={
     ],
     npcs:[
       {id:'fam1',x:196,y:258,col:'#e67e22',skin:'#8B5E3C',name:'Abuela Rosario',lines:["\u00a1Bienvenido a la casa!","Jacob always eats three plates of gallo pinto here.","First time: 'I'm not that hungry.'","Third plate: absolute silence. Pure focus.","He is family now. We decided."]},
-      {id:'fam2',x:556,y:258,col:'#2980b9',skin:'#7A4A2A',name:'Tio Rodrigo',lines:["Come in, come in!","Jacob helped me fix my computer last visit.","In Danish-accented Spanish. It worked somehow.","We've watched every Denmark World Cup game together.","He cried in 2022. I cried too. We don't discuss it."]},
-      {id:'fs',x:380,y:176,col:null,name:'Family Notice Board',isSign:true,lines:["\ud83c\udfe1 LA CASA \u2014 Familia de Maria","\ud83c\udf73 Gallo pinto: always on the stove","\ud83d\udcf8 Family photos: wall to the right","\ud83c\udde8\ud83c\uddf7 Visiting: Jacob Gramm Gren (honorary)","\ud83c\udf34 Next trip: Puerto Viejo \u2014 ask Maria!"]}
+      {id:'fam2',x:556,y:258,col:'#2980b9',skin:'#7A4A2A',name:'Tio Rodrigo',lines:["Come in, come in!","Jacob helped me fix my computer last week.","In Danish-accented Spanish. It worked somehow.","We've watched every Denmark World Cup game together.","He cried in 2022. I cried too. We don't discuss it."]},
+      {id:'fs',x:380,y:176,col:null,name:'Family Notice Board',isSign:true,lines:["\ud83c\udfe1 LA CASA \u2014 Familia de Maria","\ud83c\udf73 Gallo pinto: always on the stove","\ud83d\udcf8 Family photos: wall to the right","\ud83c\udde8\ud83c\uddf7 Living here: Jacob Gramm Gren (honorary family)","\ud83c\udf34 Next trip: Puerto Viejo \u2014 ask Maria!"]}
     ]},
 };
 // derive collision boxes + attach renderer
 for(const _id in INTERIORS){const _r=INTERIORS[_id];_r.obs=_r.items.filter(i=>i.t!=='rug').map(i=>({x:i.x,y:i.y,w:i.w,h:i.h}));_r.draw=(function(rr){return function(ts){drawRoom(rr,ts);};})(_r);}
 
 
-function dTree(tx,ty){X.fillStyle='#5a3010';X.fillRect(tx+7,ty+16,6,12);X.fillStyle='#1e5a14';X.beginPath();X.arc(tx+10,ty+10,13,0,Math.PI*2);X.fill();X.fillStyle='#2d8022';X.beginPath();X.arc(tx+8,ty+6,8,0,Math.PI*2);X.fill();}
+function dTree(tx,ty){
+  const pal=SEASON==='autumn'?['#7a3a12','#c8641e','#e89a3a']:SEASON==='spring'?['#2a6a24','#4a9a38','#ffc6d8']:['#1a4a14','#2d7a22','#4a9a38'];
+  X.fillStyle='rgba(0,0,0,0.22)';X.beginPath();X.ellipse(tx+11,ty+28,12,4,0,0,Math.PI*2);X.fill();
+  X.fillStyle='#14101c';X.fillRect(tx+6,ty+15,8,14);X.fillStyle='#6a3a18';X.fillRect(tx+7,ty+16,6,12);X.fillStyle='#4a2810';X.fillRect(tx+11,ty+16,2,12);
+  if(SEASON==='winter'&&!SJ_IDS.has(scene)&&scene!=='costarica'){
+    X.fillStyle='#14101c';X.beginPath();X.arc(tx+10,ty+10,14,0,Math.PI*2);X.fill();X.fillStyle='#1f4a2c';X.beginPath();X.arc(tx+10,ty+10,13,0,Math.PI*2);X.fill();
+    X.fillStyle='#f4f8fb';X.beginPath();X.arc(tx+9,ty+5,10,Math.PI,0);X.fill();X.fillRect(tx+1,ty+5,18,3);X.fillStyle='#dfe8f0';X.fillRect(tx+3,ty+12,5,2);X.fillRect(tx+12,ty+14,5,2);return;}
+  X.fillStyle='#14101c';X.beginPath();X.arc(tx+10,ty+10,14,0,Math.PI*2);X.fill();
+  X.fillStyle=pal[0];X.beginPath();X.arc(tx+10,ty+10,13,0,Math.PI*2);X.fill();
+  X.fillStyle=pal[1];X.beginPath();X.arc(tx+8,ty+7,9,0,Math.PI*2);X.fill();
+  X.fillStyle=pal[2];X.fillRect(tx+4,ty+3,3,3);X.fillRect(tx+9,ty+1,3,2);X.fillRect(tx+13,ty+9,2,2);if(SEASON==='spring'){X.fillRect(tx+5,ty+12,2,2);X.fillRect(tx+15,ty+4,2,2);}
+}
 function dFountain(ts){const cx=FOUNTAIN.x+11,cy=FOUNTAIN.y+11;X.fillStyle='#7a6a8a';X.beginPath();X.ellipse(cx,cy,22,12,0,0,Math.PI*2);X.fill();X.fillStyle='#1e4aaa';X.beginPath();X.ellipse(cx,cy,14,9,0,0,Math.PI*2);X.fill();X.fillStyle='#3366cc';X.beginPath();X.ellipse(cx,cy+1,8,6,0,0,Math.PI*2);X.fill();for(let i=0;i<8;i++){const a=ts*0.002+i*Math.PI/4,r=9+Math.sin(ts*0.004+i)*3;X.fillStyle=`rgba(120,170,255,${0.3+0.3*Math.sin(ts*0.005+i)})`;X.beginPath();X.arc(cx+Math.cos(a)*5,cy-r+Math.sin(ts*0.003+i)*2,1.5,0,Math.PI*2);X.fill();}X.fillStyle='#9a8aaa';X.fillRect(cx-2,cy-13,4,13);X.fillStyle='#bbaacc';X.beginPath();X.arc(cx,cy-13,4,0,Math.PI*2);X.fill();}
-function dLamp(lx,ly,ts){X.fillStyle='#6a5a30';X.fillRect(lx+4,ly,4,24);X.fillStyle='#9a8a40';X.fillRect(lx+1,ly-5,10,6);const g=0.22+0.1*Math.sin(ts*0.003+lx);X.fillStyle=`rgba(255,220,80,${g})`;X.beginPath();X.arc(lx+6,ly-2,10,0,Math.PI*2);X.fill();X.fillStyle='#ffe060';X.beginPath();X.arc(lx+6,ly-2,4,0,Math.PI*2);X.fill();}
-function dStall(s,ts){X.fillStyle='rgba(0,0,0,0.18)';X.fillRect(s.x+3,s.y+3,s.w,s.h+8);X.fillStyle='#c8a060';X.fillRect(s.x,s.y+s.h-10,s.w,14);const w=Math.sin(ts*0.002)*1.5;X.fillStyle=s.col;X.beginPath();X.moveTo(s.x-4,s.y-8+w);X.lineTo(s.x+s.w/2,s.y-16+w);X.lineTo(s.x+s.w+4,s.y-8+w);X.lineTo(s.x+s.w,s.y);X.lineTo(s.x,s.y);X.closePath();X.fill();X.fillStyle='rgba(0,0,0,0.6)';X.fillRect(s.x,s.y+s.h-12,s.w,12);X.fillStyle='#ffe080';X.font='4px "Press Start 2P"';X.textAlign='center';X.fillText(s.label,s.x+s.w/2,s.y+s.h-3);X.textAlign='left';}
+function dLamp(lx,ly,ts){glow(lx+6,ly-2,50,0.42);X.fillStyle='#14101c';X.fillRect(lx+3,ly-1,6,26);X.fillStyle='#6a5a30';X.fillRect(lx+4,ly,4,24);X.fillStyle='#9a8a40';X.fillRect(lx+1,ly-5,10,6);const g=0.22+0.1*Math.sin(ts*0.003+lx);X.fillStyle=`rgba(255,220,80,${g})`;X.beginPath();X.arc(lx+6,ly-2,10,0,Math.PI*2);X.fill();X.fillStyle='#ffe060';X.beginPath();X.arc(lx+6,ly-2,4,0,Math.PI*2);X.fill();}
+function dStall(s,ts){X.fillStyle='rgba(0,0,0,0.18)';X.fillRect(s.x+3,s.y+3,s.w,s.h+8);X.fillStyle='#c8a060';X.fillRect(s.x,s.y+s.h-10,s.w,14);const w=Math.sin(ts*0.002)*1.5;X.fillStyle=s.col;X.beginPath();X.moveTo(s.x-4,s.y-8+w);X.lineTo(s.x+s.w/2,s.y-16+w);X.lineTo(s.x+s.w+4,s.y-8+w);X.lineTo(s.x+s.w,s.y);X.lineTo(s.x,s.y);X.closePath();X.fill();X.fillStyle='rgba(0,0,0,0.6)';X.fillRect(s.x,s.y+s.h-12,s.w,12);X.fillStyle='#ffe080';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText(s.label,s.x+s.w/2,s.y+s.h-3);X.textAlign='left';}
 function dFlower(fx,fy,ts){X.fillStyle='#2a6a1a';X.fillRect(fx+3,fy,3,10);const h=(fx*3+ts*0.04)%360;X.fillStyle=`hsl(${h},80%,65%)`;for(const[px,py]of[[0,-6],[4,-5],[5,0],[4,5],[0,6],[-4,5],[-5,0],[-4,-5]]){X.beginPath();X.arc(fx+3+px*0.7,fy+py*0.7,3,0,Math.PI*2);X.fill();}X.fillStyle='#ffe060';X.beginPath();X.arc(fx+3,fy,3,0,Math.PI*2);X.fill();}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return `rgb(${r},${g},${b})`;}
 function dBuild(b,ts){
-  X.fillStyle='rgba(0,0,0,0.22)';X.fillRect(b.x+5,b.y+5,b.w,b.h);X.fillStyle=b.wallC;X.fillRect(b.x,b.y+20,b.w,b.h-20);
-  X.fillStyle='rgba(0,0,0,0.07)';for(let by=b.y+20;by<b.y+b.h;by+=8)for(let bx=b.x+(Math.floor((by-b.y)/8)%2*10);bx<b.x+b.w;bx+=22)X.fillRect(bx,by,20,6);
-  X.fillStyle=b.roofC;X.fillRect(b.x,b.y,b.w,24);X.fillStyle='rgba(255,255,255,0.07)';X.fillRect(b.x,b.y,b.w,4);
-  for(const wx of b.wXs){X.fillStyle='#87ceeb';X.fillRect(wx,b.y+28,18,14);X.fillStyle='rgba(255,255,255,0.4)';X.fillRect(wx,b.y+28,7,5);X.strokeStyle='#333';X.lineWidth=1;X.strokeRect(wx,b.y+28,18,14);X.beginPath();X.moveTo(wx+9,b.y+28);X.lineTo(wx+9,b.y+42);X.moveTo(wx,b.y+35);X.lineTo(wx+18,b.y+35);X.stroke();}
-  X.fillStyle='#3a2010';X.fillRect(b.dX,b.dY-20,b.dW,20);X.fillStyle='#cc9900';X.fillRect(b.dX+b.dW-5,b.dY-13,3,4);
+  const dk=!SJ_IDS.has(b.id),snow=dk&&SEASON==='winter',night=nightOf(dk?'dk':'cr');
+  const rh=34,wy=b.y+rh-6,bot=b.y+b.h;
+  X.fillStyle='rgba(0,0,0,0.25)';X.fillRect(b.x+8,b.y+10,b.w-2,b.h-4);
+  // walls
+  X.fillStyle=shade(b.wallC,-0.45);X.fillRect(b.x+3,wy-1,b.w-6,bot-wy+1);
+  X.fillStyle=b.wallC;X.fillRect(b.x+4,wy,b.w-8,bot-wy-1);
+  X.fillStyle='rgba(0,0,0,0.09)';for(let yy=wy+3;yy<bot-4;yy+=7){const off=((yy-wy)/7|0)%2*6;for(let xx=b.x+4+off;xx<b.x+b.w-6;xx+=12)X.fillRect(xx,yy,10,5);}
+  X.fillStyle='rgba(255,255,255,0.10)';X.fillRect(b.x+4,wy,3,bot-wy-1);
+  X.fillStyle='rgba(0,0,0,0.16)';X.fillRect(b.x+b.w-14,wy,10,bot-wy-1);
+  X.fillStyle='rgba(0,0,0,0.30)';X.fillRect(b.x+4,bot-5,b.w-8,4);
+  // chimney (Danish houses)
+  if(dk){const cx=b.x+b.w-38;X.fillStyle='#14101c';X.fillRect(cx-1,b.y-11,12,18);X.fillStyle='#8a4a3a';X.fillRect(cx,b.y-10,10,16);X.fillStyle='#6a3a2a';X.fillRect(cx,b.y-10,10,3);
+    if(snow){X.fillStyle='#f4f8fb';X.fillRect(cx-1,b.y-12,12,3);}
+    if(Math.random()<0.06)SMOKE.push({x:cx+5,y:b.y-12,t:0});}
+  // roof
+  const L=b.x-3,Rr=b.x+b.w+3,iL=b.x+12,iR=b.x+b.w-12,top=b.y;
+  X.fillStyle='#14101c';X.beginPath();X.moveTo(L-1,top+rh+1);X.lineTo(iL-1,top-1);X.lineTo(iR+1,top-1);X.lineTo(Rr+1,top+rh+1);X.closePath();X.fill();
+  X.fillStyle=b.roofC;X.beginPath();X.moveTo(L,top+rh);X.lineTo(iL,top);X.lineTo(iR,top);X.lineTo(Rr,top+rh);X.closePath();X.fill();
+  for(let i=1;i<6;i++){const yy=top+i*6,k=(yy-top)/rh,xl=iL-(iL-L)*k,xr=iR+(Rr-iR)*k;X.fillStyle='rgba(0,0,0,0.18)';X.fillRect(xl,yy,xr-xl,1);
+    X.fillStyle='rgba(0,0,0,0.10)';for(let xx=xl+((i%2)*6);xx<xr;xx+=12)X.fillRect(xx,yy-5,1,5);}
+  X.fillStyle='rgba(255,255,255,0.16)';X.fillRect(iL,top,iR-iL,2);
+  if(snow){X.fillStyle='#f4f8fb';X.beginPath();X.moveTo(iL-3,top+5);X.lineTo(iL,top-1);X.lineTo(iR,top-1);X.lineTo(iR+3,top+5);X.closePath();X.fill();
+    X.fillStyle='#e2ebf2';for(let xx=L+4;xx<Rr-4;xx+=9)X.fillRect(xx,top+rh-2,6,2+((xx/9|0)%2));X.fillStyle='#f4f8fb';X.fillRect(L,top+rh-3,Rr-L,2);}
+  X.fillStyle='rgba(0,0,0,0.35)';X.fillRect(b.x+4,top+rh,b.w-8,3);
+  // name plank
+  X.font='6px "Press Start 2P"';const tw=X.measureText(b.label).width,pw=Math.min(b.w-10,tw+16),px=b.x+b.w/2-pw/2,py=top+rh+5;
+  X.fillStyle='#14101c';X.fillRect(px-1,py-1,pw+2,14);X.fillStyle='#3a2616';X.fillRect(px,py,pw,12);X.fillStyle='rgba(255,255,255,0.08)';X.fillRect(px,py,pw,2);
+  X.fillStyle='#f4d06a';X.textAlign='center';X.fillText(b.label,b.x+b.w/2,py+9);X.textAlign='left';
+  // windows
+  const wyy=py+(b.h>110?24:18),lit=night>0.25||((b.id.length*7)%3===0&&night>0.1);
+  for(const wx of b.wXs){
+    X.fillStyle='#14101c';X.fillRect(wx-2,wyy-2,22,20);X.fillStyle='#f0e8d8';X.fillRect(wx-1,wyy-1,20,18);
+    if(lit){X.fillStyle='#ffd47a';X.fillRect(wx,wyy,18,16);X.fillStyle='#ffb84a';X.fillRect(wx,wyy+10,18,6);glow(wx+9,wyy+8,40,0.42);}
+    else{X.fillStyle='#7fb8d8';X.fillRect(wx,wyy,18,16);X.fillStyle='rgba(255,255,255,0.45)';X.fillRect(wx+2,wyy+2,5,3);X.fillRect(wx+2,wyy+5,2,3);}
+    X.fillStyle='#f0e8d8';X.fillRect(wx+8,wyy,2,16);X.fillRect(wx,wyy+7,18,2);
+    X.fillStyle='#14101c';X.fillRect(wx-3,wyy+16,24,3);X.fillStyle=snow?'#f4f8fb':'#8a6a4a';X.fillRect(wx-2,wyy+16,22,2);
+    if(dk&&!snow&&SEASON!=='autumn'){for(let k=0;k<4;k++){X.fillStyle=['#ff6a8a','#ffd34d','#ff9a4a','#ff6a8a'][k];X.fillRect(wx+1+k*5,wyy+14,3,2);}}
+  }
+  // door
+  const dx=b.dX,dt=bot-26,dw=b.dW;
+  X.fillStyle='#14101c';X.fillRect(dx-3,dt-3,dw+6,bot-dt+2);
+  X.fillStyle=shade(b.roofC,-0.25);X.fillRect(dx-6,dt-6,dw+12,4);
+  X.fillStyle='#5a3418';X.fillRect(dx-1,dt-1,dw+2,bot-dt);X.fillStyle='#3a2010';X.fillRect(dx+2,dt+2,dw-4,7);X.fillRect(dx+2,dt+11,dw-4,bot-dt-15);
+  X.fillStyle='#e0b040';X.fillRect(dx+dw-5,dt+12,2,2);
+  if(night>0.3){glow(dx+dw/2,dt-2,26,0.5);X.fillStyle='#ffe08a';X.fillRect(dx+dw/2-2,dt-10,4,3);}
+  X.fillStyle='#14101c';X.fillRect(dx-6,bot-2,dw+12,4);X.fillStyle='#9a8a7a';X.fillRect(dx-5,bot-2,dw+10,3);
+  if(FESTIVE&&dk){X.fillStyle='#1e5a2a';X.beginPath();X.arc(dx+dw/2,dt+6,5,0,Math.PI*2);X.fill();X.fillStyle='#1a1a1a';X.beginPath();X.arc(dx+dw/2,dt+6,2.5,0,Math.PI*2);X.fill();X.fillStyle='#d8261e';X.fillRect(dx+dw/2-1,dt+10,3,2);}
   const dz=b.doorZone;
-  // Only promise a door that opens: MERCADO CENTRAL and TEATRO NACIONAL
-  // are scenery, and used to show a SPACE prompt that did nothing.
-  if(INTERIORS[b.id]&&ov(P.x,P.y,P.w,P.h,dz.x,dz.y,dz.w,dz.h)){const pulse=0.6+0.4*Math.sin(ts*0.006);X.fillStyle=`rgba(255,220,60,${pulse})`;X.fillRect(b.dX-2,b.dY-24,b.dW+4,4);X.fillStyle='#f4d06a';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText('SPACE',b.dX+b.dW/2,b.dY-28);X.textAlign='left';}
-  X.fillStyle='rgba(0,0,0,0.6)';X.fillRect(b.x+2,b.y+20,b.w-4,14);X.fillStyle='#f4d06a';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText(b.label,b.x+b.w/2,b.y+31);X.textAlign='left';
+  if(INTERIORS[b.id]&&ov(P.x,P.y,P.w,P.h,dz.x,dz.y,dz.w,dz.h)){const pulse=0.6+0.4*Math.sin(ts*0.006);
+    X.fillStyle=`rgba(255,220,60,${pulse})`;X.fillRect(dx-3,dt-11,dw+6,3);
+    X.fillStyle='rgba(13,26,24,0.85)';X.fillRect(dx+dw/2-26,dt-26,52,12);X.fillStyle=`rgba(244,208,106,${0.7+0.3*pulse})`;X.font='6px "Press Start 2P"';X.textAlign='center';X.fillText('▲ ENTER',dx+dw/2,dt-17);X.textAlign='left';}
+}
+function npcHeart(n,ts){if(!n.heart)return;const hs=0.85+0.15*Math.sin(ts*0.005);X.save();X.translate(n.x+15,n.y-2);X.scale(hs,hs);X.fillStyle='#ff3366';X.beginPath();X.moveTo(0,0);X.bezierCurveTo(0,-3,-5,-3,-5,0);X.bezierCurveTo(-5,3,0,6,0,8);X.bezierCurveTo(0,6,5,3,5,0);X.bezierCurveTo(5,-3,0,-3,0,0);X.fill();X.restore();}
+let nearTag=false;
+function npcTag(n,ts){
+  if(d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)>=36*36)return;nearTag=true;
+  const bob=Math.round(Math.sin(ts*0.008)*1.5);
+  X.font='6px "Press Start 2P"';const tw=X.measureText(n.name).width+10;
+  X.fillStyle='rgba(13,26,24,0.88)';X.fillRect(n.x+8-tw/2,n.y-20,tw,11);X.fillStyle='#f4d06a';X.fillRect(n.x+8-tw/2,n.y-20,2,11);
+  X.fillStyle='#e7ece0';X.textAlign='center';X.fillText(n.name,n.x+8,n.y-12);
+  X.fillStyle='#f4d06a';X.font='8px "Press Start 2P"';X.fillText('!',n.x+8,n.y-24+bob);X.textAlign='left';
 }
 function dNpc(n,ts){
-  const bob=Math.sin(ts*0.0025+n.x*0.1)*1.8;
-  if(n.isAnimal){X.fillStyle='#ff9800';X.fillRect(n.x+2,n.y+8+bob,12,8);X.fillRect(n.x+1,n.y+3+bob,14,7);X.fillRect(n.x+1,n.y+bob,4,5);X.fillRect(n.x+11,n.y+bob,4,5);X.fillStyle='#1a1a2e';X.fillRect(n.x+4,n.y+4+bob,2,2);X.fillRect(n.x+10,n.y+4+bob,2,2);X.fillStyle='#ff9800';X.fillRect(n.x+14,n.y+10+bob,8,3);X.beginPath();X.arc(n.x+22,n.y+10+bob,5,0,Math.PI*2);X.fill();}
-  else{X.fillStyle='rgba(0,0,0,0.15)';X.beginPath();X.ellipse(n.x+8,n.y+26,7,3,0,0,Math.PI*2);X.fill();X.fillStyle='#3a3a5c';X.fillRect(n.x+3,n.y+19+bob,4,6);X.fillRect(n.x+9,n.y+19+bob,4,6);X.fillStyle=n.col;X.fillRect(n.x+2,n.y+9+bob,12,10);const sk2=n.skin||'#f5c8a0';X.fillStyle=sk2;X.fillRect(n.x+3,n.y+1+bob,10,9);X.fillStyle=n.col;X.fillRect(n.x+3,n.y+1+bob,10,3);X.fillStyle='#1a1a2e';X.fillRect(n.x+5,n.y+3+bob,2,2);X.fillRect(n.x+9,n.y+3+bob,2,2);X.fillStyle='#cc5500';X.fillRect(n.x+2,n.y+24+bob,5,3);X.fillRect(n.x+9,n.y+24+bob,5,3);}
-  if(n.heart){const hs=0.85+0.15*Math.sin(ts*0.005);const hx=n.x+14,hy=n.y+1+bob;X.save();X.translate(hx,hy);X.scale(hs,hs);X.fillStyle='#ff3366';X.beginPath();X.moveTo(0,0);X.bezierCurveTo(0,-3,-5,-3,-5,0);X.bezierCurveTo(-5,3,0,6,0,8);X.bezierCurveTo(0,6,5,3,5,0);X.bezierCurveTo(5,-3,0,-3,0,0);X.fill();X.restore();}
-  if(d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)<36*36){X.fillStyle='#f4d06a';X.font='9px "Press Start 2P"';X.textAlign='center';X.fillText('!',n.x+8,n.y-3+bob);X.textAlign='left';X.fillStyle='rgba(0,0,0,0.55)';X.fillRect(n.x-18,n.y-14,52,10);X.fillStyle='#ffffcc';X.font='4px "Press Start 2P"';X.textAlign='center';X.fillText(n.name,n.x+8,n.y-6);X.textAlign='left';}
+  if(n.isBird){drawToucan(n.x,n.y,ts);npcTag(n,ts);return;}
+  if(n.isAnimal){const bob=Math.sin(ts*0.0025+n.x*0.1)*1.8;X.fillStyle='rgba(0,0,0,0.2)';X.beginPath();X.ellipse(n.x+10,n.y+17,10,3,0,0,Math.PI*2);X.fill();
+    X.fillStyle='#14101c';X.fillRect(n.x+1,n.y+2+bob,14,15);X.fillRect(n.x+13,n.y+9+bob,10,5);
+    X.fillStyle='#ff9800';X.fillRect(n.x+2,n.y+8+bob,12,8);X.fillRect(n.x+2,n.y+3+bob,12,7);X.fillRect(n.x+2,n.y+1+bob,3,3);X.fillRect(n.x+11,n.y+1+bob,3,3);X.fillRect(n.x+14,n.y+10+bob+Math.round(Math.sin(ts*0.006)),8,3);
+    X.fillStyle='#d87800';X.fillRect(n.x+4,n.y+11+bob,8,1);X.fillRect(n.x+4,n.y+13+bob,8,1);
+    X.fillStyle='#1a1a2e';X.fillRect(n.x+4,n.y+5+bob,2,2);X.fillRect(n.x+10,n.y+5+bob,2,2);X.fillStyle='#ff8aa0';X.fillRect(n.x+7,n.y+7+bob,2,1);npcTag(n,ts);return;}
+  const moving=n.spd>0&&n.pt<=0;
+  drawChar(n.x+1,n.y,lookFor(n),ts,moving,moving?(Math.abs(n.tx-n.x)>Math.abs(n.ty-n.y)?(n.tx<n.x?2:3):(n.ty<n.y?1:0)):0);
+  npcHeart(n,ts);npcTag(n,ts);
 }
 function dIntNpc(n,ts){
-  if(n.isSign){X.fillStyle='#7a5a2a';X.fillRect(n.x+7,n.y,3,20);X.fillStyle='rgba(0,0,0,0.7)';X.fillRect(n.x-28,n.y-8,74,22);X.strokeStyle='#f4d06a';X.lineWidth=1;X.strokeRect(n.x-28,n.y-8,74,22);X.fillStyle='#f4d06a';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText(n.name,n.x+8,n.y+7);X.textAlign='left';X.fillStyle='#8888bb';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText('▸ SPACE',n.x+8,n.y+18);X.textAlign='left';if(d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)<36*36){X.fillStyle='#f4d06a';X.font='9px "Press Start 2P"';X.textAlign='center';X.fillText('!',n.x+8,n.y-12);X.textAlign='left';}return;}
-  const bob=Math.sin(ts*0.0025+n.x*0.1)*1.8;const sk=n.skin||'#f5c8a0';X.fillStyle='rgba(0,0,0,0.15)';X.beginPath();X.ellipse(n.x+8,n.y+26,7,3,0,0,Math.PI*2);X.fill();X.fillStyle='#3a3a5c';X.fillRect(n.x+3,n.y+19+bob,4,6);X.fillRect(n.x+9,n.y+19+bob,4,6);X.fillStyle=n.col;X.fillRect(n.x+2,n.y+9+bob,12,10);X.fillStyle=sk;X.fillRect(n.x+3,n.y+1+bob,10,9);X.fillStyle=n.col;X.fillRect(n.x+3,n.y+1+bob,10,3);X.fillStyle='#1a1a2e';X.fillRect(n.x+5,n.y+3+bob,2,2);X.fillRect(n.x+9,n.y+3+bob,2,2);X.fillStyle='#cc5500';X.fillRect(n.x+2,n.y+24+bob,5,3);X.fillRect(n.x+9,n.y+24+bob,5,3);
-  if(n.heart){const hs=0.85+0.15*Math.sin(ts*0.005);const hx=n.x+14,hy=n.y+1+bob;X.save();X.translate(hx,hy);X.scale(hs,hs);X.fillStyle='#ff3366';X.beginPath();X.moveTo(0,0);X.bezierCurveTo(0,-3,-5,-3,-5,0);X.bezierCurveTo(-5,3,0,6,0,8);X.bezierCurveTo(0,6,5,3,5,0);X.bezierCurveTo(5,-3,0,-3,0,0);X.fill();X.restore();}
-  if(d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)<36*36){X.fillStyle='#f4d06a';X.font='9px "Press Start 2P"';X.textAlign='center';X.fillText('!',n.x+8,n.y-3+bob);X.textAlign='left';}
+  if(n.isSign){const near=d2(P.x+P.w/2,P.y+P.h/2,n.x+8,n.y+8)<36*36,pulse=0.6+0.4*Math.sin(ts*0.006);
+    X.fillStyle='#14101c';X.fillRect(n.x+6,n.y,5,22);X.fillStyle='#7a5a2a';X.fillRect(n.x+7,n.y,3,21);
+    X.font='6px "Press Start 2P"';const tw=Math.max(70,X.measureText(n.name).width+14);
+    X.fillStyle='#14101c';X.fillRect(n.x+8-tw/2-1,n.y-11,tw+2,26);X.fillStyle='#3a2616';X.fillRect(n.x+8-tw/2,n.y-10,tw,24);X.fillStyle='rgba(255,255,255,0.08)';X.fillRect(n.x+8-tw/2,n.y-10,tw,2);
+    X.strokeStyle=near?`rgba(244,208,106,${pulse})`:'rgba(244,208,106,0.45)';X.lineWidth=1;X.strokeRect(n.x+8-tw/2+2.5,n.y-7.5,tw-5,19);
+    X.fillStyle='#f4d06a';X.textAlign='center';X.fillText(n.name,n.x+8,n.y+2);
+    X.fillStyle=near?'#e7ece0':'#9ab0aa';X.font='5px "Press Start 2P"';X.fillText(near?'▸ SPACE':'read me',n.x+8,n.y+10);X.textAlign='left';return;}
+  X.save();X.translate(n.x+8,n.y+26);X.scale(1.5,1.5);X.translate(-(n.x+8),-(n.y+26));drawChar(n.x+1,n.y,lookFor(n),ts,false,0);npcHeart(n,ts);X.restore();
+  X.save();X.translate(0,-12);npcTag(n,ts);X.restore();
 }
 function dPalm(tx,ty){
   X.fillStyle='#8a5a20';X.fillRect(tx+8,ty+18,5,16);
@@ -777,8 +929,8 @@ function drawCR(ts){
   X.fillStyle='#1a5a10';X.fillRect(bth.x,bth.y,bth.w,bth.h);
   X.fillStyle='#2a8a18';X.fillRect(bth.x,bth.y,bth.w,10);
   X.fillStyle='#fffaee';X.fillRect(bth.x+4,bth.y+12,bth.w-8,bth.h-16);
-  X.fillStyle='#cc3300';X.font='4px "Press Start 2P"';X.textAlign='center';X.fillText('PUERTO',bth.x+bth.w/2,bth.y+21);X.fillText('VIEJO',bth.x+bth.w/2,bth.y+28);X.textAlign='left';
-  X.fillStyle='#004400';X.font='3px "Press Start 2P"';X.textAlign='center';X.fillText('🌴 TRIPS',bth.x+bth.w/2,bth.y+36);X.textAlign='left';
+  X.fillStyle='#cc3300';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText('PUERTO',bth.x+bth.w/2,bth.y+21);X.fillText('VIEJO',bth.x+bth.w/2,bth.y+28);X.textAlign='left';
+  X.fillStyle='#004400';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText('TRIPS',bth.x+bth.w/2,bth.y+36);X.textAlign='left';
   if(ov(P.x,P.y,P.w,P.h,bz.x,bz.y,bz.w,bz.h)){
     const pulse=0.6+0.4*Math.sin(ts*0.006);
     X.fillStyle=`rgba(255,220,60,${pulse})`;X.fillRect(bth.x-2,bth.y-4,bth.w+4,3);
@@ -787,6 +939,18 @@ function drawCR(ts){
   // ── LAMPS along roads ─────────────────────────────────────────────────────
   const sjLamps=[{x:220,y:156},{x:600,y:156},{x:220,y:432},{x:600,y:432},{x:196,y:220},{x:196,y:380},{x:624,y:220},{x:624,y:380}];
   for(const l of sjLamps)dLamp(l.x,l.y,ts);
+  if(FESTIVE)stringLights([{x:300,y:198},{x:420,y:192},{x:540,y:198}],ts,10);
+  { // job board
+    const jb=JOB_BOARD,near=d2(P.x+P.w/2,P.y+P.h/2,jb.x+25,jb.y+17)<44*44,pulse=0.6+0.4*Math.sin(ts*0.006);
+    X.fillStyle='rgba(0,0,0,0.25)';X.fillRect(jb.x+4,jb.y+6,jb.w,jb.h+8);
+    X.fillStyle='#14101c';X.fillRect(jb.x+6,jb.y+jb.h,4,12);X.fillRect(jb.x+jb.w-10,jb.y+jb.h,4,12);X.fillRect(jb.x-1,jb.y-1,jb.w+2,jb.h+2);
+    X.fillStyle='#6a4426';X.fillRect(jb.x,jb.y,jb.w,jb.h);X.fillStyle='#c8a06a';X.fillRect(jb.x+3,jb.y+3,jb.w-6,jb.h-6);
+    X.fillStyle='#fffaf0';X.fillRect(jb.x+6,jb.y+9,17,19);X.fillStyle='#ffe08a';X.fillRect(jb.x+27,jb.y+8,17,14);X.fillStyle='#d8f0ff';X.fillRect(jb.x+26,jb.y+23,14,8);
+    X.fillStyle='#d8261e';X.fillRect(jb.x+13,jb.y+8,3,3);X.fillRect(jb.x+34,jb.y+7,3,3);
+    X.fillStyle='rgba(0,0,0,0.45)';for(let k=0;k<4;k++)X.fillRect(jb.x+8,jb.y+14+k*3,12,1);
+    X.font='5px "Press Start 2P"';X.textAlign='center';X.fillStyle='rgba(13,26,24,0.88)';X.fillRect(jb.x-12,jb.y-13,jb.w+24,10);
+    X.fillStyle=near?`rgba(244,208,106,${pulse})`:'#f4d06a';X.fillText(near?'▸ SPACE · SE BUSCA':'SE BUSCA',jb.x+jb.w/2,jb.y-6);X.textAlign='left';
+  }
   // ── BUILDINGS ─────────────────────────────────────────────────────────────
   for(const b of CR_BLDS)dBuild(b,ts);
   // ── TREES / PALMS ─────────────────────────────────────────────────────────
@@ -797,7 +961,7 @@ function drawCR(ts){
   for(const bs of SJ_BUSES){
     X.fillStyle='#336699';X.fillRect(bs.x,bs.y,bs.w,bs.h);
     X.fillStyle='#aaccee';X.fillRect(bs.x+2,bs.y+4,bs.w-4,bs.h-8);
-    X.fillStyle='#ffffff';X.font='3px "Press Start 2P"';X.textAlign='center';X.fillText('BUS',bs.x+bs.w/2,bs.y+14);X.textAlign='left';
+    X.fillStyle='#ffffff';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText('BUS',bs.x+bs.w/2,bs.y+14);X.textAlign='left';
   }
   // ── CR EGGS ───────────────────────────────────────────────────────────────
   for(const e of CR_EGGS){if(e.found)continue;const g=0.5+0.5*Math.sin(ts*0.004+e.x);X.fillStyle=`rgba(255,80,255,${g*0.25})`;X.beginPath();X.arc(e.x+9,e.y+9,15,0,Math.PI*2);X.fill();X.fillStyle='rgba(0,0,0,0.65)';X.fillRect(e.x,e.y,18,18);X.strokeStyle=`rgba(255,80,255,${g})`;X.lineWidth=1.5;X.strokeRect(e.x,e.y,18,18);X.font='11px serif';X.textAlign='center';X.fillText(e.icon,e.x+9,e.y+13);X.textAlign='left';if(d2(P.x+P.w/2,P.y+P.h/2,e.x+9,e.y+9)<38*38){X.fillStyle='#ff88ff';X.font='6px "Press Start 2P"';X.textAlign='center';X.fillText('SPACE',e.x+9,e.y-5);X.textAlign='left';}}
@@ -825,16 +989,16 @@ function drawCR(ts){
   // Airport sign
   X.fillStyle='#aaaaaa';X.fillRect(ra.x-40,ra.y+6,3,30);
   X.fillStyle='#004488';X.fillRect(ra.x-62,ra.y+2,26,16);
-  X.fillStyle='#ffffff';X.font='3px "Press Start 2P"';X.textAlign='center';X.fillText('AEROP.',ra.x-49,ra.y+10);X.fillText('SJO',ra.x-49,ra.y+17);X.textAlign='left';
+  X.fillStyle='#ffffff';X.font='5px "Press Start 2P"';X.textAlign='center';X.fillText('SJO',ra.x-49,ra.y+13);X.textAlign='left';
   // ── LOCATION SIGN ─────────────────────────────────────────────────────────
-  X.fillStyle='rgba(0,0,0,0.7)';X.fillRect(14,16,230,18);
-  X.fillStyle='#f4d06a';X.font='5px "Press Start 2P"';X.fillText('🇨🇷 SAN JOSÉ · COSTA RICA',18,28);
 }
 function drawTown(ts){
   // grass field with soft mow stripes
-  for(let gy=0;gy<WH;gy+=26){X.fillStyle=(Math.floor(gy/26)%2===0)?'#4d7a39':'#477234';X.fillRect(0,gy,WW,26);}
+  const GR=SEASON==='winter'?['#e6edf2','#dde6ed','#c8d4de']:SEASON==='autumn'?['#6a7a34','#63722f','#55652a']:SEASON==='spring'?['#5a8a3c','#548236','#467430']:['#4d7a39','#477234','#3a6e2c'];
+  for(let gy=0;gy<WH;gy+=26){X.fillStyle=(Math.floor(gy/26)%2===0)?GR[0]:GR[1];X.fillRect(0,gy,WW,26);}
+  if(SEASON==='winter'){X.fillStyle='rgba(150,170,190,0.25)';for(let i=0;i<90;i++)X.fillRect((i*137)%WW,(i*89)%WH,6,1);}
   X.fillStyle='rgba(255,255,255,0.022)';for(let i=0;i<150;i++)X.fillRect((i*137)%WW,(i*89)%WH,2,2);
-  X.fillStyle='#3a6e2c';X.fillRect(0,0,WW,10);X.fillRect(0,WH-10,WW,10);X.fillRect(0,0,10,WH);X.fillRect(WW-10,0,10,WH);
+  X.fillStyle=GR[2];X.fillRect(0,0,WW,10);X.fillRect(0,WH-10,WW,10);X.fillRect(0,0,10,WH);X.fillRect(WW-10,0,10,WH);
   // central town square (stone plaza)
   const PZ={x:172,y:142,w:496,h:286};
   X.fillStyle='rgba(0,0,0,0.10)';X.fillRect(PZ.x+4,PZ.y+4,PZ.w,PZ.h);
@@ -852,9 +1016,10 @@ function drawTown(ts){
   for(const t of TREES)dTree(t.x,t.y);
   for(const b of BLDS)dBuild(b,ts);
   for(const b of BENCH_B){X.fillStyle='#8a6a3a';X.fillRect(b.x,b.y,b.w,b.h);X.fillStyle='#6a4a1a';X.fillRect(b.x+4,b.y+b.h,8,5);X.fillRect(b.x+b.w-12,b.y+b.h,8,5);}
-  for(const f of FLOWERS)dFlower(f.x,f.y,ts);
+  if(SEASON!=='winter')for(const f of FLOWERS)dFlower(f.x,f.y,ts);
   for(const s of STALLS)dStall(s,ts);
   for(const l of LAMPS)dLamp(l.x,l.y,ts);
+  if(FESTIVE){stringLights([{x:184,y:153},{x:311,y:153},{x:524,y:153},{x:654,y:153}],ts,14);stringLights([{x:311,y:413},{x:524,y:413}],ts,12);}
   dFountain(ts);
   for(const e of EGGS){if(e.found)continue;const g=0.5+0.5*Math.sin(ts*0.004+e.x);X.fillStyle=`rgba(255,80,255,${g*0.25})`;X.beginPath();X.arc(e.x+9,e.y+9,15,0,Math.PI*2);X.fill();X.fillStyle='rgba(0,0,0,0.65)';X.fillRect(e.x,e.y,18,18);X.strokeStyle=`rgba(255,80,255,${g})`;X.lineWidth=1.5;X.strokeRect(e.x,e.y,18,18);X.font='11px serif';X.textAlign='center';X.fillText(e.icon,e.x+9,e.y+13);X.textAlign='left';if(d2(P.x+P.w/2,P.y+P.h/2,e.x+9,e.y+9)<38*38){X.fillStyle='#ff88ff';X.font='6px "Press Start 2P"';X.textAlign='center';X.fillText('SPACE',e.x+9,e.y-5);X.textAlign='left';}}
   for(const n of WNPCS)dNpc(n,ts);
@@ -894,21 +1059,17 @@ function drawTown(ts){
   X.fillStyle='#ffffff';X.font='4px "Press Start 2P"';X.textAlign='center';X.fillText('✈ CR',ap.x-47,ap.y+13);X.textAlign='left';
 }
 function dPlayer(ts){
+  if(scene==='flight')return;
   const useCamera=scene==='town'||scene==='costarica';
-  const sx=useCamera?P.x-camX:P.x,sy=useCamera?P.y-camY:P.y;
-  const mv=P.vx!==0||P.vy!==0,leg=mv?Math.sin(ts*0.016)*4:0;
-  X.fillStyle='rgba(0,0,0,0.2)';X.beginPath();X.ellipse(sx+7,sy+P.h+2,7,3,0,0,Math.PI*2);X.fill();
-  X.fillStyle='#cc4400';X.fillRect(sx,sy+16,6,3);X.fillRect(sx+8,sy+16,6,3);
-  X.fillStyle='#2244aa';X.fillRect(sx+1,sy+11,5,6+leg);X.fillRect(sx+8,sy+11,5,6-leg);
-  X.fillStyle='#4fc3f7';X.fillRect(sx,sy+5,P.w,8);X.fillStyle='rgba(255,255,255,0.22)';X.fillRect(sx+3,sy+5,8,3);
-  X.fillStyle='#4fc3f7';X.fillRect(sx-3,sy+5,4,7);X.fillRect(sx+P.w-1,sy+5,4,7);
-  X.fillStyle='#f5c8a0';X.fillRect(sx+2,sy,10,7);X.fillStyle='#5c3a1e';X.fillRect(sx+2,sy,10,2);
-  X.fillStyle='#1a1a2e';
-  if(P.dir===0){X.fillRect(sx+4,sy+3,2,2);X.fillRect(sx+8,sy+3,2,2);}
-  else if(P.dir===1){X.fillRect(sx+4,sy+2,2,2);X.fillRect(sx+8,sy+2,2,2);}
-  else if(P.dir===2){X.fillRect(sx+3,sy+2,2,2);X.fillRect(sx+7,sy+2,2,2);}
-  else{X.fillRect(sx+5,sy+2,2,2);X.fillRect(sx+9,sy+2,2,2);}
-  X.fillStyle='rgba(0,0,0,0.6)';X.fillRect(sx-6,sy-12,28,9);X.fillStyle='#f4d06a';X.font='5px "Press Start 2P"';X.fillText('JACOB',sx-4,sy-5);
+  const sx=useCamera?P.x-camX:P.x;let sy=useCamera?P.y-camY:P.y;
+  const mv=P.vx!==0||P.vy!==0;
+  if(mv&&Math.floor(ts/16)%9===0&&(PUFFS.length===0||PUFFS[PUFFS.length-1].t>6))PUFFS.push({x:P.x+7,y:P.y+P.h+1,t:0,cam:useCamera});
+  X.save();if(useCamera)X.translate(-camX,-camY);else X.translate(0,0);drawPuffs();X.restore();
+  const big=!useCamera;X.save();if(big){X.translate(sx+7,sy+19);X.scale(1.5,1.5);X.translate(-(sx+7),-(sy+19));}
+  drawChar(sx,sy-7,JACOB_LOOK,ts,mv,P.dir);X.restore();
+  const hideTag=nearTag;nearTag=false;if(hideTag)return;
+  if(big)sy-=12;
+  X.font='6px "Press Start 2P"';X.fillStyle='rgba(13,26,24,0.8)';X.fillRect(sx-9,sy-21,32,10);X.fillStyle='#f4d06a';X.textAlign='center';X.fillText('JACOB',sx+7,sy-13);X.textAlign='left';
 }
 function applyGrade(){
   const g=X.createRadialGradient(W/2,H/2,H*0.34,W/2,H/2,H*0.96);
@@ -918,12 +1079,296 @@ function applyGrade(){
   t.addColorStop(0,'rgba(255,242,205,0.05)');t.addColorStop(0.22,'rgba(255,242,205,0)');
   X.fillStyle=t;X.fillRect(0,0,W,H);
 }
-function showWin(){const w=document.getElementById('win');if(!w)return;w.classList.add('show');setTimeout(function(){w.classList.remove('show');},5200);}
+// ══ FLAIR: real clocks, seasons, light, weather, sprites, sound ══════════════
+const QS=new URLSearchParams(location.search);
+const NOW_M=new Date().getMonth(),NOW_D=new Date().getDate();
+const SEASON=QS.get('season')||(NOW_M===11||NOW_M<=1?'winter':NOW_M<=4?'spring':NOW_M<=7?'summer':'autumn');
+const FESTIVE=QS.has('season')?SEASON==='winter':((NOW_M===10&&NOW_D>=20)||NOW_M===11||(NOW_M===0&&NOW_D<=6));
+const TOTAL_SECRETS=EGGS.length+CR_EGGS.length;
+function placeTime(tz){
+  try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const h=+p.find(x=>x.type==='hour').value,m=+p.find(x=>x.type==='minute').value;return{h,m};}
+  catch(e){const d=new Date();return{h:d.getHours(),m:d.getMinutes()};}
+}
+const SUN_DK=[[8.6,16.0],[7.9,17.1],[6.7,18.2],[6.4,20.2],[5.2,21.1],[4.6,21.9],[4.9,21.7],[5.9,20.6],[6.9,19.3],[7.9,18.0],[7.9,16.3],[8.6,15.7]];
+function regionOf(sc){return (sc==='costarica'||SJ_IDS.has(sc)||(sc==='flight'&&flight&&flight.to==='costarica'))?'cr':'dk';}
+let _nightCache={t:0,v:{dk:0,cr:0}};
+function nightOf(reg){
+  const f=QS.get('t');if(f==='day')return 0;if(f==='night')return 1;if(f==='dusk')return 0.5;
+  const now=Date.now();if(now-_nightCache.t>15000){
+    const calc=(tz,rise,set)=>{const t=placeTime(tz),h=t.h+t.m/60,k=x=>Math.max(0,Math.min(1,x));return 1-k((h-rise+0.5)/1)*k((set+0.5-h)/1);};
+    const dk=SUN_DK[NOW_M];
+    _nightCache={t:now,v:{dk:calc('Europe/Copenhagen',dk[0],dk[1]),cr:calc('America/Costa_Rica',5.6,17.6)}};
+  }
+  return _nightCache.v[reg];
+}
+function updateClock(){
+  const reg=regionOf(scene),t=placeTime(reg==='cr'?'America/Costa_Rica':'Europe/Copenhagen');
+  const hh=String(t.h).padStart(2,'0')+':'+String(t.m).padStart(2,'0'),n=nightOf(reg);
+  const icon=n>0.7?'🌙':n>0.15?'🌇':(reg==='dk'&&SEASON==='winter'?'❄️':'☀️');
+  clkEl.textContent=`${icon} ${reg==='cr'?'San José':'Silkeborg'} ${hh}`;
+}
+const clkEl=document.getElementById('clk');setInterval(()=>{if(gameOn)updateClock();},10000);
+
+// ── light ──
+let GLOWS=[];
+function glow(x,y,r,a,col){GLOWS.push({x,y,r,a,col:col||'255,196,110'});}
+function drawLighting(){
+  const world=scene==='town'||scene==='costarica';
+  if(!world){GLOWS=[];return;}
+  const n=nightOf(regionOf(scene));
+  if(n>0.01){
+    X.save();X.globalCompositeOperation='multiply';
+    const r=Math.round(255-150*n),g=Math.round(255-135*n),b=Math.round(255-75*n);
+    X.fillStyle=`rgb(${r},${g},${b})`;X.fillRect(0,0,W,H);
+    const dusk=Math.max(0,1-Math.abs(n-0.5)*2.2);
+    if(dusk>0){X.globalCompositeOperation='soft-light';X.fillStyle=`rgba(255,120,60,${0.45*dusk})`;X.fillRect(0,0,W,H);}
+    X.globalCompositeOperation='lighter';X.translate(-camX,-camY);
+    for(const L of GLOWS){const a=L.a*(0.25+0.75*n);if(a<0.01)continue;
+      const gr=X.createRadialGradient(L.x,L.y,0,L.x,L.y,L.r);gr.addColorStop(0,`rgba(${L.col},${a})`);gr.addColorStop(1,`rgba(${L.col},0)`);
+      X.fillStyle=gr;X.fillRect(L.x-L.r,L.y-L.r,L.r*2,L.r*2);}
+    X.restore();
+  }
+  GLOWS=[];
+}
+
+// ── particles ──
+const FLAKES=Array.from({length:120},()=>({x:Math.random()*840,y:Math.random()*510,s:Math.random()*1.6+0.5,p:Math.random()*6.3}));
+const MOTES=Array.from({length:26},()=>({x:Math.random()*840,y:Math.random()*510,s:Math.random()*0.6+0.4,p:Math.random()*6.3,c:Math.random()}));
+const MORPHOS=Array.from({length:7},(_,i)=>({x:300+Math.random()*240,y:210+Math.random()*160,tx:0,ty:0,p:i*1.7,t:0}));
+const FIREFLIES=Array.from({length:22},(_,i)=>({x:300+Math.random()*240,y:200+Math.random()*180,p:i*0.9}));
+let PUFFS=[],SMOKE=[];
+function drawWeather(ts){
+  if(scene==='town'){
+    if(SEASON==='winter'){
+      X.fillStyle='rgba(255,255,255,0.85)';
+      for(const f of FLAKES){f.y+=0.28*f.s+0.12;f.x+=Math.sin(ts*0.0012+f.p)*0.25-0.05;
+        if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}if(f.x<-4)f.x=W+2;
+        const sx=((f.x-camX*0.25*f.s)%W+W)%W;X.fillRect(sx|0,f.y|0,f.s>1.5?2:1,f.s>1.5?2:1);}
+    }else{
+      for(const m of MOTES){m.y+=SEASON==='autumn'?0.35*m.s+0.15:Math.sin(ts*0.001+m.p)*0.15;m.x+=Math.sin(ts*0.0009+m.p)*0.4+(SEASON==='autumn'?0.2:0);
+        if(m.y>H+4){m.y=-4;m.x=Math.random()*W;}if(m.x>W+4)m.x=-4;if(m.x<-4)m.x=W+4;
+        X.fillStyle=SEASON==='autumn'?(m.c<0.5?'#d9772b':'#b8462a'):SEASON==='spring'?(m.c<0.5?'#ffc6d8':'#ffffff'):`rgba(255,240,170,${0.45+0.35*Math.sin(ts*0.004+m.p)})`;
+        const w=SEASON==='summer'?1:2;X.fillRect(m.x|0,m.y|0,w+(SEASON==='autumn'&&Math.sin(ts*0.01+m.p)>0?1:0),w);}
+    }
+  }
+}
+function drawSmoke(ts){
+  for(const s of SMOKE){s.t++;s.y-=0.25;s.x+=0.12+Math.sin(s.t*0.05)*0.08;}
+  SMOKE=SMOKE.filter(s=>s.t<150);
+  for(const s of SMOKE){const a=0.32*(1-s.t/150),r=2+s.t*0.05;X.fillStyle=`rgba(225,225,232,${a})`;X.fillRect(s.x-r,s.y-r,r*2,r*2);}
+}
+function drawPuffs(){
+  for(const p of PUFFS){p.t++;p.y-=0.12;}PUFFS=PUFFS.filter(p=>p.t<22);
+  for(const p of PUFFS){const a=0.35*(1-p.t/22);X.fillStyle=SEASON==='winter'&&scene==='town'?`rgba(255,255,255,${a+0.15})`:`rgba(210,190,150,${a})`;X.fillRect(p.x-1-p.t*0.1,p.y-1,2+p.t*0.2,2);}
+}
+function drawMorphos(ts){
+  const n=nightOf('cr');
+  if(n<0.6)for(const m of MORPHOS){
+    m.t--;if(m.t<=0){m.tx=300+Math.random()*240;m.ty=200+Math.random()*180;m.t=120+Math.random()*200;}
+    m.x+=(m.tx-m.x)*0.008+Math.sin(ts*0.003+m.p)*0.5;m.y+=(m.ty-m.y)*0.008+Math.cos(ts*0.004+m.p)*0.4;
+    const f=Math.abs(Math.sin(ts*0.018+m.p)),ww=1+Math.round(f*4);
+    X.fillStyle='#103a8a';X.fillRect(m.x-ww-1,m.y-3,ww+1,6);X.fillRect(m.x+1,m.y-3,ww+1,6);
+    X.fillStyle='#38a8ff';X.fillRect(m.x-ww,m.y-2,ww,4);X.fillRect(m.x+1,m.y-2,ww,4);
+    X.fillStyle='#1a1a1a';X.fillRect(m.x,m.y-3,1,6);
+  }
+  if(n>0.3)for(const f of FIREFLIES){const a=Math.max(0,Math.sin(ts*0.003+f.p*3));const fx=f.x+Math.sin(ts*0.0007+f.p)*14,fy=f.y+Math.cos(ts*0.0009+f.p)*10;
+    X.fillStyle=`rgba(220,255,120,${a*n})`;X.fillRect(fx|0,fy|0,2,2);glow(fx,fy,10,0.35*a,'200,255,120');}
+}
+function stringLights(pts,ts,sag){
+  const cols=['#ff4d4d','#ffd34d','#4dd2ff','#7dff6a','#ff7ad9'];
+  X.strokeStyle='rgba(30,30,30,0.8)';X.lineWidth=1;
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i],b=pts[i+1],mx=(a.x+b.x)/2,my=Math.max(a.y,b.y)+sag;
+    X.beginPath();X.moveTo(a.x,a.y);X.quadraticCurveTo(mx,my,b.x,b.y);X.stroke();
+    const steps=Math.max(4,Math.round(Math.abs(b.x-a.x)/14));
+    for(let k=1;k<steps;k++){const t=k/steps,x=(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*b.y;
+      const c=cols[(i*7+k)%cols.length],on=Math.sin(ts*0.004+k*1.3+i)>-0.3;
+      X.fillStyle=on?c:'#3a3a3a';X.fillRect(x-1,y,2,3);if(on)glow(x,y+1,9,0.5,c==='#ffd34d'?'255,210,90':c==='#ff4d4d'?'255,90,90':c==='#4dd2ff'?'90,200,255':c==='#7dff6a'?'120,255,110':'255,120,220');}
+  }
+}
+
+// ── sprites ──
+const LOOKS={
+  'Jacob':{skin:'#e9bf98',hair:'#3a2416',style:'mullet',shirt:'#1b1f2a',pants:'#2f3b52',beard:true,floral:true,earring:true},
+  'Freya':{hair:'#e8c66a',style:'long'},'Maria':{hair:'#1c110a',style:'long'},'Abuela':{hair:'#d2d2d2',style:'bun'},
+  'Mayor':{hair:'#bdbdbd',style:'short',hat:'#2a2a2a'},'Mette':{hair:'#9a5a2a',style:'pony'},'Bente':{hair:'#3a2a1a',style:'pony'},
+  'Klaus':{style:'bald',hair:'#d8a070'},'Lars':{hair:'#141414',style:'long',beard:true},'Prof':{hair:'#e0e0e0',style:'short',glasses:true},
+  'Dorte':{hair:'#6a4a2a',style:'bun',glasses:true},'Hanne':{hair:'#b06a3a',style:'long',glasses:true},'Rodrigo':{hair:'#1a1a1a',style:'short',beard:true},
+  'Valentina':{hair:'#2a160c',style:'pony'},'Gerardo':{hair:'#cfcfcf',style:'short',hat:'#e8dcc0'},'Diego':{hair:'#1a1a1a',style:'short'},
+  'Mariana':{hair:'#2a160c',style:'long'},'Lucía':{hair:'#1a0f08',style:'bun'},'Ingrid':{hair:'#f0d890',style:'bun',hat:'#ffffff'},
+  'Birgit':{hair:'#c04a2a',style:'short',glasses:true},'Pia':{hair:'#7a4a1a',style:'pony'},'Writer':{hair:'#4a3a2a',style:'short',glasses:true},
+};
+const HAIRS=['#2b1a10','#5a3a1e','#8a5a2a','#d8b060','#1a1a1a','#a0a0a0'],SKINS=['#f5c8a0','#e8b48a','#d9a072','#f0c090'];
+function lookFor(n){
+  if(n._look)return n._look;let h=7;for(const c of n.name)h=(h*31+c.charCodeAt(0))>>>0;
+  const L={skin:n.skin||SKINS[h%4],hair:HAIRS[(h>>3)%6],style:['short','long','short','pony','bun'][(h>>6)%5],shirt:n.col||'#557',pants:['#2a3350','#3a3a3a','#4a3a2a','#2a4a3a'][(h>>9)%4],seed:h%100};
+  for(const k in LOOKS)if(n.name.includes(k)&&k!=='Jacob')Object.assign(L,LOOKS[k]);
+  return n._look=L;
+}
+const JACOB_LOOK=Object.assign({seed:0},LOOKS.Jacob);
+function drawChar(x,y,L,ts,mv,dir){
+  x=Math.round(x);y=Math.round(y);
+  const ph=mv?Math.floor(ts/105)%4:0,lg=mv?[1,0,-1,0][ph]:0;
+  const by=mv?(ph%2?-1:0):(Math.sin(ts*0.0026+L.seed)>0.6?-1:0);
+  X.fillStyle='rgba(0,0,0,0.24)';X.beginPath();X.ellipse(x+7,y+26,7,2.5,0,0,Math.PI*2);X.fill();
+  const R=[],r=(c,a,b,w,h)=>R.push([c,a,b,w,h]);
+  const H=L.hair,sh=L.shirt,back=dir===1;
+  if(L.style==='long'&&back)r(H,2,4+by,10,9);
+  r(L.pants,3,18+by,3,5+lg);r(L.pants,8,18+by,3,5-lg);
+  r('#2a1c14',2,22+by+lg,4,3);r('#2a1c14',8,22+by-lg,4,3);
+  const aL=mv?-lg:0,aR=mv?lg:0;
+  r(sh,0,11+by+aL,2,6);r(sh,12,11+by+aR,2,6);r(L.skin,0,17+by+aL,2,2);r(L.skin,12,17+by+aR,2,2);
+  r(sh,2,10+by,10,9);
+  r(L.skin,6,9+by,2,1);
+  r(L.skin,3,2+by,8,8);
+  if(L.style==='bald'){r(H,3,2+by,8,1);}
+  else{
+    r(H,3,1+by,8,2);r(H,2,2+by,1,3);r(H,11,2+by,1,3);
+    if(L.style==='long'){r(H,2,3+by,2,8);r(H,10,3+by,2,8);}
+    if(L.style==='mullet'){r(H,2,1+by,1,1);r(H,4,0+by,2,1);r(H,7,0+by,3,1);r(H,11,1+by,1,1);r(H,2,3+by,2,7);r(H,10,3+by,2,7);r(H,1,6+by,1,4);r(H,12,6+by,1,4);if(back)r(H,3,9+by,8,3);}
+    if(L.style==='bun')r(H,5,-1+by,4,2);
+    if(L.style==='pony')r(H,dir===2?11:dir===3?1:11,3+by,2,6);
+    if(back)r(H,3,2+by,8,7);
+  }
+  if(L.hat)r(L.hat,2,0+by,10,2);
+  // outline pass, then colour pass
+  X.fillStyle='#14101c';for(const q of R)X.fillRect(x+q[1]-1,y+q[2]-1,q[3]+2,q[4]+2);
+  for(const q of R){X.fillStyle=q[0];X.fillRect(x+q[1],y+q[2],q[3],q[4]);}
+  X.fillStyle='rgba(255,255,255,0.16)';X.fillRect(x+3,y+10+by,6,1);
+  if(L.floral){const fl=[['#f2e6c8',3,12],['#e8789a',7,11],['#f2e6c8',10,13],['#e8789a',4,16],['#9ad08a',8,15],['#f2e6c8',6,17],['#e8789a',0,13],['#f2e6c8',12,14]];
+    for(const f of fl){X.fillStyle=f[0];X.fillRect(x+f[1],y+f[2]+by+(f[1]===0?aL:f[1]===12?aR:0),1,1);}}
+  if(!back){
+    const ex=dir===2?[3,6]:dir===3?[6,9]:[4,8];
+    X.fillStyle='#ffffff';for(const e of ex)X.fillRect(x+e,y+5+by,2,2);
+    X.fillStyle='#1a1a2e';ex.forEach((e,i)=>X.fillRect(x+e+(dir===2?0:dir===3?1:(i===0?1:0)),y+5+by,1,2));
+    if(L.glasses){X.fillStyle='rgba(20,20,30,0.85)';for(const e of ex){X.fillRect(x+e-1,y+4+by,4,1);}}
+    if(L.beard){X.fillStyle=L.hair;X.fillRect(x+5,y+8+by,4,1);X.fillRect(x+6,y+9+by,2,1);}
+    else{X.fillStyle='rgba(120,50,40,0.6)';X.fillRect(x+6,y+8+by,2,1);}
+    if(L.earring&&dir!==2){X.fillStyle='#e8e8e8';X.fillRect(x+11,y+7+by,1,1);}
+  }
+}
+function drawToucan(x,y,ts){
+  const b=Math.sin(ts*0.004)>0.85?-1:0;x=Math.round(x);y=Math.round(y)+b;
+  X.fillStyle='#14101c';X.fillRect(x+1,y+3,10,12);X.fillRect(x+9,y+3,9,6);
+  X.fillStyle='#1a1a1a';X.fillRect(x+2,y+4,8,10);
+  X.fillStyle='#fff3c0';X.fillRect(x+6,y+5,4,4);
+  X.fillStyle='#ff8a1e';X.fillRect(x+10,y+4,7,4);X.fillStyle='#ffd21e';X.fillRect(x+10,y+4,7,2);X.fillStyle='#d8261e';X.fillRect(x+16,y+4,1,3);
+  X.fillStyle='#38b8ff';X.fillRect(x+7,y+5,1,1);X.fillStyle='#000';X.fillRect(x+8,y+5,1,1);
+  X.fillStyle='#d8261e';X.fillRect(x+3,y+14,4,1);X.fillStyle='#4a90e0';X.fillRect(x+3,y+15,2,2);X.fillRect(x+7,y+15,2,2);
+}
+function drawPortrait(n){
+  const pc=document.getElementById('dp'),c=pc.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,64,64);
+  const reg=regionOf(scene);
+  const bg=c.createLinearGradient(0,0,0,64);bg.addColorStop(0,reg==='cr'?'#2c6b5a':'#24475e');bg.addColorStop(1,reg==='cr'?'#163d30':'#14283a');c.fillStyle=bg;c.fillRect(0,0,64,64);
+  if(n.isEgg||n.isSign||n.isAnimal){c.font='34px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n.icon||(n.isAnimal?'🐈':'📋'),32,35);return;}
+  const old=X;X=c;X.save();X.scale(4,4);
+  if(n.isBird)drawToucan(-1,2,0);else drawChar(1,3,n===JACOB_NPC?JACOB_LOOK:lookFor(n),0,false,0);
+  X.restore();X=old;
+}
+const JACOB_NPC={name:'Jacob'};
+
+// ── sound ──
+function tone(freq,dur,vol,type,when){
+  if(audioMuted)return;try{const ctx=getAudio(),t=ctx.currentTime+(when||0),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type||'square';o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.start(t);o.stop(t+dur+0.02);}catch(e){}
+}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function chime(){[72,76,79,84].forEach((m,i)=>tone(mf(m),0.35,0.06,'triangle',i*0.07));}
+let blipN=0;function blip(seed){if(++blipN%3)return;tone(mf(62+((seed||0)%10)),0.04,0.018,'square');}
+const SONGS={
+  dk:{step:300,lead:[69,null,72,null,76,74,72,null,67,null,69,71,72,null,null,null, 64,null,67,null,72,71,69,null,67,null,64,null,69,null,null,null],bass:[45,45,41,41,48,48,43,43],wave:'triangle'},
+  cr:{step:190,lead:[72,null,76,79,null,76,74,null,72,74,76,null,74,72,69,null, 67,null,72,76,null,74,72,null,71,72,74,null,79,null,null,null],bass:[48,55,53,55,48,55,43,50],wave:'sine'},
+};
+let mStep=0,musicOn=true;
+function musicTick(){
+  const reg=scene==='flight'?null:regionOf(scene),S=SONGS[reg||'dk'];
+  if(gameOn&&musicOn&&!audioMuted&&!document.hidden&&reg){
+    const l=S.lead[mStep%S.lead.length];if(l)tone(mf(l),S.step/1000*1.6,0.022,S.wave);
+    if(mStep%4===0)tone(mf(S.bass[(mStep/4|0)%S.bass.length]),S.step/1000*3.2,0.03,'triangle');
+    if(reg==='cr'&&mStep%2===1)tone(2400,0.03,0.006,'square');
+  }
+  mStep++;setTimeout(musicTick,S.step);
+}
+
+// ── flight cutscene ──
+let flight=null;
+function startFlight(to){if(fading)return;flight={to,t:0};fadeStart('__flight');}
+function drawFlight(ts,dt){
+  flight.t+=dt/3400;const t=Math.min(1,flight.t),toCR=flight.to==='costarica';
+  const sky=X.createLinearGradient(0,0,0,H);sky.addColorStop(0,toCR?'#0d1c3d':'#2a1a3a');sky.addColorStop(0.6,toCR?'#2a5a8a':'#c0604a');sky.addColorStop(1,toCR?'#f0b070':'#f2c27a');
+  X.fillStyle=sky;X.fillRect(0,0,W,H);
+  X.fillStyle='rgba(255,255,255,0.7)';for(let i=0;i<60;i++){const sx=(i*137)%W,sy=(i*71)%220;if(Math.sin(ts*0.003+i)>0)X.fillRect(sx,sy,1,1);}
+  // ocean
+  X.fillStyle='#173a5c';X.fillRect(0,H-90,W,90);X.fillStyle='rgba(255,255,255,0.12)';for(let i=0;i<40;i++){const wx=((i*97)-ts*0.05*(1+i%3))%W;X.fillRect((wx+W)%W,H-80+(i*13)%70,14,1);}
+  // clouds (parallax)
+  for(let i=0;i<9;i++){const sp=0.04+0.03*(i%3),cx=((i*173-ts*sp)%(W+160)+W+160)%(W+160)-80,cy=250+(i*47)%150;X.fillStyle=`rgba(255,255,255,${0.18+0.06*(i%3)})`;X.fillRect(cx,cy,60,10);X.fillRect(cx+12,cy-6,34,8);}
+  // route
+  const A={x:120,y:330},B={x:720,y:330},C={x:420,y:120};
+  const from=toCR?{c:'CPH',n:'Copenhagen',f:'dk'}:{c:'SJO',n:'San José',f:'cr'},to=toCR?{c:'SJO',n:'San José',f:'cr'}:{c:'CPH',n:'Copenhagen',f:'dk'};
+  const q=(u)=>({x:(1-u)*(1-u)*A.x+2*(1-u)*u*C.x+u*u*B.x,y:(1-u)*(1-u)*A.y+2*(1-u)*u*C.y+u*u*B.y});
+  const e=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  X.fillStyle='rgba(244,208,106,0.9)';for(let u=0;u<=e;u+=0.018){const p=q(u);X.fillRect(p.x-1,p.y-1,3,3);}
+  X.fillStyle='rgba(244,208,106,0.25)';for(let u=e;u<=1;u+=0.018){const p=q(u);X.fillRect(p.x-1,p.y-1,2,2);}
+  for(const [pt,lab] of [[A,from],[B,to]]){X.fillStyle='#0d1a18';X.fillRect(pt.x-46,pt.y+14,92,34);X.strokeStyle='#f4d06a';X.lineWidth=2;X.strokeRect(pt.x-46,pt.y+14,92,34);
+    (lab.f==='dk'?drawDanishFlag:drawCRFlag)(pt.x-38,pt.y+22,18,12);X.fillStyle='#f4d06a';X.font='9px "Press Start 2P"';X.textAlign='left';X.fillText(lab.c,pt.x-14,pt.y+33);
+    X.fillStyle='#b9c8c3';X.font='6px "Press Start 2P"';X.textAlign='center';X.fillText(lab.n,pt.x,pt.y+44);
+    X.fillStyle='#f4d06a';X.beginPath();X.arc(pt.x,pt.y,4,0,Math.PI*2);X.fill();}
+  // plane
+  const p=q(e),p2=q(Math.min(1,e+0.01)),ang=Math.atan2(p2.y-p.y,p2.x-p.x);
+  X.save();X.translate(p.x,p.y);X.rotate(ang);
+  X.fillStyle='#14101c';X.fillRect(-17,-5,34,10);X.fillStyle='#eef4ff';X.fillRect(-16,-4,30,8);X.fillStyle='#c8d4e8';X.fillRect(-16,1,30,3);
+  X.fillStyle='#14101c';X.fillRect(-4,-12,7,24);X.fillStyle='#d8e2f2';X.fillRect(-3,-11,5,22);X.fillStyle='#14101c';X.fillRect(-18,-9,6,7);X.fillStyle='#c60c30';X.fillRect(-17,-8,4,5);X.fillStyle='#d8e2f2';X.fillRect(-16,-4,4,8);X.fillStyle='#87ceeb';for(let i=0;i<4;i++)X.fillRect(-9+i*5,-2,2,2);X.fillStyle='#87ceeb';X.fillRect(12,-3,3,3);
+  X.restore();
+  // contrail
+  for(let k=1;k<14;k++){const u=Math.max(0,e-k*0.012),cp=q(u);X.fillStyle=`rgba(255,255,255,${0.25-k*0.017})`;X.fillRect(cp.x-2,cp.y-1,4,2);}
+  X.textAlign='center';X.fillStyle='#f4d06a';X.font='10px "Press Start 2P"';X.fillText(`${from.c} >>> ${to.c}`,W/2,52);
+  X.fillStyle='#e7ece0';X.font='6px "Press Start 2P"';X.fillText(`${Math.round(9517*e).toLocaleString('en-US')} / 9,517 km`,W/2,70);
+  X.fillStyle='rgba(231,236,224,0.75)';X.fillText(toCR?'Loading: pura vida...':'Loading: hygge...',W/2,H-30);
+  X.fillStyle='rgba(231,236,224,0.45)';X.font='5px "Press Start 2P"';X.fillText('SPACE / TALK to skip',W/2,H-14);X.textAlign='left';
+  if(flight.t>=1&&!fading)fadeStart(flight.to);
+}
+
+// ── title screen scene ──
+(function titleScene(){
+  const c=document.getElementById('so-scene');if(!c)return;const tc=c.getContext('2d');tc.imageSmoothingEnabled=false;
+  function f(ts){
+    if(gameOn)return;const old=X;X=tc;
+    X.clearRect(0,0,168,48);
+    X.fillStyle='#24413b';X.fillRect(0,40,168,8);X.fillStyle='#2d5a50';X.fillRect(0,40,168,1);
+    // Denmark side
+    X.fillStyle='#9aa0a6';X.fillRect(14,8,1,32);drawDanishFlag(15,8+Math.round(Math.sin(ts*0.003)),14,9);
+    X.fillStyle='#e9eef2';X.fillRect(0,39,58,2);
+    for(let i=0;i<14;i++){const sx=(i*23)%58,sy=((ts*0.012*(1+i%3)+i*17)%40)|0;X.fillStyle='rgba(255,255,255,0.8)';X.fillRect(sx,sy,1,1);}
+    // Costa Rica side: palm + sun
+    X.fillStyle='rgba(255,220,120,0.35)';X.fillRect(104,3,14,14);X.fillStyle='rgba(255,200,90,0.95)';X.fillRect(106,5,10,10);
+    X.fillStyle='#8a5a20';X.fillRect(152,18,2,22);X.fillStyle='#2aa04a';X.fillRect(144,16,18,2);X.fillRect(146,14,4,2);X.fillRect(156,14,4,2);X.fillRect(150,12,4,4);
+    X.fillStyle='#9aa0a6';X.fillRect(132,8,1,32);drawCRFlag(133,8+Math.round(Math.sin(ts*0.003+1)),14,9);
+    // Jacob walking back and forth
+    const span=56,per=6000,u=(ts%per)/per,fw=u<0.5,px=48+(fw?u*2:2-u*2)*span;
+    X.save();X.translate(0,0);drawChar(px,13,JACOB_LOOK,ts,true,fw?3:2);X.restore();
+    X=old;requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+})();
+
+// ── toast / finale ──
+let toastT=null;
+function toast(html){const t=document.getElementById('toast');t.innerHTML=html;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+function foundSecret(){
+  secretsFound++;secEl.textContent=`🔍 ${secretsFound}/${TOTAL_SECRETS} secrets`;chime();
+  toast(`✨ Secret found · <b>${secretsFound}/${TOTAL_SECRETS}</b>`);
+  if(secretsFound===TOTAL_SECRETS)setTimeout(showWin,900);
+}
+function showWin(){const f=document.getElementById('fin');f.classList.add('show');[60,64,67,72,76,79,84].forEach((m,i)=>tone(mf(m),0.4,0.05,'triangle',i*0.09));}
+document.getElementById('fin-x').addEventListener('click',()=>document.getElementById('fin').classList.remove('show'));
+
 let lastTs=0;
 function loop(ts){
-  if(!gameOn)return;lastTs=lastTs||ts;lastTs=ts;
+  if(!gameOn)return;const dt=Math.min(50,lastTs?ts-lastTs:16);lastTs=ts;
   if(fading){fadeA+=fadeDir*0.07;if(fadeDir===1&&fadeA>=1){fadeA=1;fadeDone();}if(fadeDir===-1&&fadeA<=0){fadeA=0;fading=false;}}
-  if(!dlgOpen&&!fading){
+  if(!dlgOpen&&!fading&&scene!=='flight'){
     updateNpcs(ts);const spd=2;let nx=P.x,ny=P.y;
     if(keys['ArrowLeft']||keys['a']){nx-=spd;P.dir=2;}if(keys['ArrowRight']||keys['d']){nx+=spd;P.dir=3;}
     if(keys['ArrowUp']||keys['w']){ny-=spd;P.dir=1;}if(keys['ArrowDown']||keys['s']){ny+=spd;P.dir=0;}
@@ -932,12 +1377,16 @@ function loop(ts){
     else if(scene==='costarica'){if(!crBlocked(nx,P.y))P.x=nx;if(!crBlocked(P.x,ny))P.y=ny;updateCam();}
     else{if(!intBlocked(nx,P.y,scene))P.x=nx;if(!intBlocked(P.x,ny,scene))P.y=ny;}
   }else{P.vx=0;P.vy=0;}
-  X.clearRect(0,0,W,H);
-  if(scene==='town'){X.save();X.translate(-camX,-camY);drawTown(ts);X.restore();}
-  else if(scene==='costarica'){X.save();X.translate(-camX,-camY);drawCR(ts);for(const n of CR_NPCS)dNpc(n,ts);X.restore();}
+  X.setTransform(RK,0,0,RK,0,0);X.clearRect(0,0,W,H);
+  if(scene==='flight'){drawFlight(ts,dt);}
+  else if(scene==='town'){X.save();X.translate(-camX,-camY);drawTown(ts);drawSmoke(ts);X.restore();}
+  else if(scene==='costarica'){X.save();X.translate(-camX,-camY);drawCR(ts);for(const n of CR_NPCS)dNpc(n,ts);drawMorphos(ts);X.restore();}
   else{INTERIORS[scene].draw(ts);for(const n of INTERIORS[scene].npcs)dIntNpc(n,ts);}
   dPlayer(ts);
-  applyGrade();
+  if(scene!=='town'&&scene!=='costarica'&&scene!=='flight')roomLight();
+  drawLighting();
+  drawWeather(ts);
+  if(scene!=='flight')applyGrade();
   if(fadeA>0){X.fillStyle=`rgba(0,0,0,${fadeA})`;X.fillRect(0,0,W,H);}
   requestAnimationFrame(loop);
 }
@@ -958,7 +1407,7 @@ bindBtn('ml','ArrowLeft');bindBtn('mr','ArrowRight');bindBtn('mu','ArrowUp');bin
 document.getElementById('mt').addEventListener('click',()=>{if(!fading)interact();});
 const sndBtn=document.getElementById('snd');
 sndBtn.addEventListener('click',()=>{audioMuted=!audioMuted;sndBtn.textContent=audioMuted?'🔇':'🔊';if(_audioCtx){try{audioMuted?_audioCtx.suspend():_audioCtx.resume();}catch(e){}}});
-document.getElementById('sp').addEventListener('click',()=>{document.getElementById('so').style.display='none';gameOn=true;requestAnimationFrame(loop);});
+document.getElementById('sp').addEventListener('click',()=>{document.getElementById('so').style.display='none';gameOn=true;updateClock();requestAnimationFrame(loop);try{getAudio().resume();}catch(e){}if(!window._music){window._music=1;musicTick();}});
 </script>
 </body>
 </html>

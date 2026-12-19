@@ -255,8 +255,8 @@ const CR_BLDS=[
 ];
 // San José has urban trees + some palms
 const CR_TREES=[
-  {x:190,y:14},{x:625,y:14},{x:14,y:150,palm:true},{x:806,y:150,palm:true},
-  {x:14,y:310,palm:true},{x:806,y:310,palm:true},{x:190,y:380},{x:625,y:380},
+  {x:250,y:20},{x:570,y:20},{x:14,y:150,palm:true},{x:806,y:150,palm:true},
+  {x:14,y:310,palm:true},{x:806,y:310,palm:true},{x:250,y:388},{x:570,y:388},
   {x:350,y:14},{x:450,y:14},{x:350,y:380},{x:450,y:380},
 ];
 // No ocean in San José — replace with a park / central plaza
@@ -266,7 +266,7 @@ const SJ_FOUNTAIN={x:405,y:278,w:30,h:30};
 const SJ_BUSES=[{x:220,y:180,w:50,h:24},{x:555,y:180,w:50,h:24}];
 // Return airplane
 const CR_AIRPORT={x:345,y:560,w:80,h:36,zone:{x:325,y:538,w:120,h:60}};
-const CR_FLOWERS=[{x:200,y:172},{x:224,y:408},{x:582,y:172},{x:604,y:408},{x:344,y:164},{x:460,y:164}];
+const CR_FLOWERS=[{x:280,y:214},{x:226,y:408},{x:540,y:126},{x:604,y:408},{x:300,y:126},{x:500,y:126}];
 // Puerto Viejo hint: a travel agency / ticket booth in the plaza
 const PV_BOOTH={x:348,y:204,w:56,h:34,zone:{x:336,y:196,w:80,h:52}};
 
@@ -1114,7 +1114,7 @@ function drawCR(ts){
   X.font='8px "Twemoji Country Flags","Press Start 2P"';X.textAlign='center';X.fillStyle='#b83a1a';X.fillText('PUERTO',bth.x+bth.w/2,bth.y+20);X.fillText('VIEJO',bth.x+bth.w/2,bth.y+30);X.textAlign='left';
   if(ov(P.x,P.y,P.w,P.h,bz.x,bz.y,bz.w,bz.h)){const pulse=0.6+0.4*Math.sin(ts*0.006);X.fillStyle=`rgba(255,220,60,${pulse})`;X.fillRect(bth.x-4,bth.y-6,bth.w+8,2);}
   // lamps & festival lights
-  const sjLamps=[{x:220,y:156},{x:600,y:156},{x:220,y:432},{x:600,y:432},{x:196,y:220},{x:196,y:380},{x:624,y:220},{x:624,y:380}];
+  const sjLamps=[{x:226,y:114},{x:600,y:114},{x:226,y:466},{x:600,y:466},{x:226,y:240},{x:226,y:380},{x:604,y:240},{x:604,y:380}];
   for(const l of sjLamps)dLamp(l.x,l.y,ts);
   if(FESTIVE)stringLights([{x:300,y:198},{x:420,y:192},{x:540,y:198}],ts,10);
   { // job board
@@ -1328,18 +1328,18 @@ function stringLights(pts,ts,sag){
 // ── sprites ──
 const LOOKS={
   'Jacob':{skin:'#e9bf98',hair:'#3a2416',style:'mullet',shirt:'#1b1f2a',pants:'#2f3b52',beard:true,floral:true,earring:true},
-  'Freya':{hair:'#e8c66a',style:'long'},'Maria':{hair:'#1c110a',style:'long'},'Abuela':{hair:'#d2d2d2',style:'bun'},
-  'Mayor':{hair:'#bdbdbd',style:'short',hat:'#2a2a2a'},'Mette':{hair:'#9a5a2a',style:'pony'},'Bente':{hair:'#3a2a1a',style:'pony'},
-  'Klaus':{style:'bald',hair:'#d8a070'},'Lars':{hair:'#141414',style:'long',beard:true},'Prof':{hair:'#e0e0e0',style:'short',glasses:true},
-  'Dorte':{hair:'#6a4a2a',style:'bun',glasses:true},'Hanne':{hair:'#b06a3a',style:'long',glasses:true},'Rodrigo':{hair:'#1a1a1a',style:'short',beard:true},
-  'Valentina':{hair:'#2a160c',style:'pony'},'Gerardo':{hair:'#cfcfcf',style:'short',hat:'#e8dcc0'},'Diego':{hair:'#1a1a1a',style:'short'},
-  'Mariana':{hair:'#2a160c',style:'long'},'Lucía':{hair:'#1a0f08',style:'bun'},'Ingrid':{hair:'#f0d890',style:'bun',hat:'#ffffff'},
-  'Birgit':{hair:'#c04a2a',style:'short',glasses:true},'Pia':{hair:'#7a4a1a',style:'pony'},'Writer':{hair:'#4a3a2a',style:'short',glasses:true},
+  'Freya':{hair:'#e8c66a',style:'long',skin:'#f6d2b4'},'Maria':{hair:'#1c110a',style:'long'},'Abuela':{hair:'#d2d2d2',style:'bun',skin:'#c68a5a'},
+  'Mayor':{hair:'#bdbdbd',style:'short',hat:'#2a2a2a',skin:'#f0c8a8'},'Mette':{hair:'#1c110a',style:'pony',skin:'#5a3620'},'Bente':{hair:'#3a2a1a',style:'pony',skin:'#c68a5a'},
+  'Klaus':{style:'bald',hair:'#d8a070',skin:'#f0c090'},'Lars':{hair:'#141414',style:'long',beard:true,skin:'#e9bf98'},'Prof':{hair:'#e0e0e0',style:'short',glasses:true,skin:'#7a4a2a'},
+  'Dorte':{hair:'#6a4a2a',style:'bun',glasses:true,skin:'#f5c8a0'},'Hanne':{hair:'#1a1a1a',style:'long',glasses:true,skin:'#d9a072'},'Rodrigo':{hair:'#1a1a1a',style:'short',beard:true},
+  'Valentina':{hair:'#5a3a1e',style:'pony',skin:'#d9a072'},'Gerardo':{hair:'#cfcfcf',style:'short',hat:'#e8dcc0',skin:'#f0c8a8'},'Diego':{hair:'#8a5a2a',style:'short',skin:'#e9bf98'},
+  'Mariana':{hair:'#1a0f08',style:'long',skin:'#4a2c1a'},'Lucía':{hair:'#5a3a1e',style:'bun',skin:'#f5c8a0'},'Ingrid':{hair:'#f0d890',style:'bun',hat:'#ffffff',skin:'#f6d2b4'},
+  'Birgit':{hair:'#c04a2a',style:'short',glasses:true,skin:'#f5c8a0'},'Pia':{hair:'#1c110a',style:'pony',skin:'#9a6a44'},'Writer':{hair:'#4a3a2a',style:'short',glasses:true,skin:'#e8b48a'},
 };
-const HAIRS=['#2b1a10','#5a3a1e','#8a5a2a','#d8b060','#1a1a1a','#a0a0a0'],SKINS=['#f5c8a0','#e8b48a','#d9a072','#f0c090'];
+const HAIRS=['#2b1a10','#5a3a1e','#8a5a2a','#d8b060','#1a1a1a','#a0a0a0'],SKINS=['#f5c8a0','#c68a5a','#e8b48a','#7a4a2a','#f0c090','#9a6a44','#d9a072','#4a2c1a'];
 function lookFor(n){
   if(n._look)return n._look;let h=7;for(const c of n.name)h=(h*31+c.charCodeAt(0))>>>0;
-  const L={skin:n.skin||SKINS[h%4],hair:HAIRS[(h>>3)%6],style:['short','long','short','pony','bun'][(h>>6)%5],shirt:n.col||'#557',pants:['#2a3350','#3a3a3a','#4a3a2a','#2a4a3a'][(h>>9)%4],seed:h%100};
+  const L={skin:n.skin||SKINS[h%8],hair:HAIRS[(h>>3)%6],style:['short','long','short','pony','bun'][(h>>6)%5],shirt:n.col||'#557',pants:['#2a3350','#3a3a3a','#4a3a2a','#2a4a3a'][(h>>9)%4],seed:h%100};
   for(const k in LOOKS)if(n.name.includes(k)&&k!=='Jacob')Object.assign(L,LOOKS[k]);
   return n._look=L;
 }

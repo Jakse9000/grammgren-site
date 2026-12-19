@@ -406,7 +406,7 @@ const CR_EGGS=[
   {id:'sj_permit',  x:478,y:322,found:false,icon:'📄',name:'Official Envelope',lines:["*An envelope stamped DIRECCIÓN GENERAL DE MIGRACIÓN*","Inside: Jacob's work permit paperwork.","Valid from January 2027. He has read it eleven times.","Translation: he can start a job in Costa Rica in January.","📄 Secret found: The Work Permit!"]},
   {id:'sj_coffee',  x:580,y:390,found:false,icon:'☕',name:'Tiny Coffee Cup',lines:["*A very small, very strong coffee...*","San José café culture is no joke.","Jacob drinks three of these a day. He lives here now. It shows.","He calls it 'espresso'. Ticos call it 'café chorreado'.","☕ Secret found: The Coffee Ritual!"]},
   {id:'sj_gallo',   x:220,y:400,found:false,icon:'🍳',name:'Gallo Pinto Recipe',lines:["*A handwritten recipe card...*","Abuela Rosario's gallo pinto. In Spanish.","Jacob spent an entire afternoon copying this out.","His version uses Danish butter. Controversial. Delicious.","🍳 Secret found: The Secret Gallo Pinto!"]},
-  {id:'pv_brochure', x:360,y:210,found:false,icon:'🌴',name:'Puerto Viejo Brochure',lines:["*A sun-faded travel brochure*","PUERTO VIEJO DE TALAMANCA","Caribbean coast. Chocolate. Waves. Pure jungle.","'We go every chance we get,' Maria says. 'Jacob cries a little.'","Jacob: 'I do not cry.' (He cries a little.)","🌴 Secret found: The Puerto Viejo Dream!"]},
+  {id:'pv_brochure', x:318,y:352,found:false,icon:'🌴',name:'Puerto Viejo Brochure',lines:["*A sun-faded travel brochure*","PUERTO VIEJO DE TALAMANCA","Caribbean coast. Chocolate. Waves. Pure jungle.","'We go every chance we get,' Maria says. 'Jacob cries a little.'","Jacob: 'I do not cry.' (He cries a little.)","🌴 Secret found: The Puerto Viejo Dream!"]},
 ];
 const WNPCS=[
   {id:'freya',col:'#ff5722',name:'Student Freya',x:240,y:215,tx:240,ty:215,spd:0.5,pt:120,lines:["Hej! Jacob taught me Danish for two years.","I went from zero to holding a job interview — in Danish!","He has this way of making grammar feel like a game.","My favourite trick: he acts out every sentence. Every. One.","10/10. No notes. Hire him immediately. 🇩🇰"]},
@@ -949,7 +949,7 @@ function drawCR(ts){
     X.fillStyle='#d8261e';X.fillRect(jb.x+13,jb.y+8,3,3);X.fillRect(jb.x+34,jb.y+7,3,3);
     X.fillStyle='rgba(0,0,0,0.45)';for(let k=0;k<4;k++)X.fillRect(jb.x+8,jb.y+14+k*3,12,1);
     X.font='5px "Press Start 2P"';X.textAlign='center';X.fillStyle='rgba(13,26,24,0.88)';X.fillRect(jb.x-12,jb.y-13,jb.w+24,10);
-    X.fillStyle=near?`rgba(244,208,106,${pulse})`:'#f4d06a';X.fillText(near?'▸ SPACE · SE BUSCA':'SE BUSCA',jb.x+jb.w/2,jb.y-6);X.textAlign='left';
+    X.fillStyle=near?`rgba(244,208,106,${pulse})`:'#f4d06a';X.fillText(near?'▸ SPACE':'SE BUSCA',jb.x+jb.w/2,jb.y-6);if(near)nearTag=true;X.textAlign='left';
   }
   // ── BUILDINGS ─────────────────────────────────────────────────────────────
   for(const b of CR_BLDS)dBuild(b,ts);

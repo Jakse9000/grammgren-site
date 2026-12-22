@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jacob Gramm Gren — Danish language teacher | Interactive portfolio</title>
-<meta name="description" content="Jacob Gramm Gren — Danish language teacher (Dansk som andetsprog), writer and endurance runner. A decade in adult and higher education. Trilingual (Danish, English, Spanish). Based in San José, Costa Rica. Creator of the Dansk Plus grammar app. Work permit from January 2027; open to roles in teaching, learning design, cultural exchange and international cooperation, onsite or remote.">
+<meta name="description" content="Jacob Gramm Gren — Danish language teacher (Dansk som andetsprog), writer and endurance runner. A decade in adult and higher education. Danish and English, learning Spanish. Based in San José, Costa Rica. Creator of the Dansk Plus grammar app. Work permit from January 2027; looking for a job based in Costa Rica in education, communication or international cooperation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:100%; height:100%; background:#0a1413; overflow:hidden; font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; -webkit-font-smoothing:antialiased; }
   body { touch-action:none; -webkit-user-select:none; user-select:none; }
-  #game-container { position:absolute; top:0; left:0; background:#11201d; transform-origin:top left; box-shadow:0 24px 70px rgba(0,0,0,.55); border-radius:4px; overflow:hidden; }
+  #game-container { position:fixed; top:0; left:0; background:#11201d; transform-origin:top left; box-shadow:0 24px 70px rgba(0,0,0,.55); border-radius:4px; overflow:hidden; }
   #title-bar { background:#0d1a18; padding:9px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #234a44; }
   #title-bar .tt { font-family:'Twemoji Country Flags','Fraunces',serif; font-size:15px; font-weight:600; color:#f4d06a; letter-spacing:.01em; }
   #title-bar a { font-size:11px; color:#3fb8a8; text-decoration:none; letter-spacing:.02em; }
@@ -54,7 +54,7 @@
   #footer a:hover { color:#7fe0d3; }
   #win { position:absolute; top:18px; left:50%; transform:translateX(-50%) translateY(-14px); opacity:0; pointer-events:none; background:#f4d06a; color:#11201d; font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-weight:600; font-size:12px; padding:11px 20px; border-radius:999px; z-index:30; transition:opacity .45s ease, transform .45s ease; box-shadow:0 10px 30px rgba(0,0,0,.45); white-space:nowrap; }
   #win.show { opacity:1; transform:translateX(-50%) translateY(0); }
-  @media (hover:none) and (pointer:coarse){ #mbc{display:flex;} #hud .ctrl{display:none;} }
+  @media (hover:none) and (pointer:coarse){ body.playing #mbc{display:flex;} #hud .ctrl{display:none;} }
   #so p.tri { font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-size:14px; letter-spacing:.08em; color:#7fe0d3; max-width:none; margin-top:-2px; }
   #so p.tri b { color:#f4d06a; font-weight:600; }
   /* ── flair ── */
@@ -83,12 +83,16 @@
   #fin .btns { display:flex; flex-wrap:wrap; gap:9px; justify-content:center; }
   #fin a, #fin button { font-family:'Twemoji Country Flags','IBM Plex Mono',monospace; font-size:12px; font-weight:600; text-decoration:none; padding:10px 15px; border-radius:999px; cursor:pointer; border:1px solid #3fb8a8; color:#7fe0d3; background:none; }
   #fin a.pri { background:#f4d06a; border-color:#f4d06a; color:#11201d; }
+  body.small #dt { font-size:26px; line-height:1.45; }
+  body.small #dn { font-size:18px; }
+  body.small #dh { font-size:13px; }
+  body.small #sp { font-size:26px; padding:20px 44px; }
 </style>
 </head>
 <body>
 <section class="sr-only" aria-label="About Jacob Gramm Gren">
   <h1>Jacob Gramm Gren — Danish language teacher, writer and endurance runner</h1>
-  <p>Jacob Gramm Gren is a Danish language teacher specialising in Dansk som andetsprog (Danish as a second language), with a decade in adult and higher education. From February 2023 to 2026 he was a language consultant (sprogkonsulent) at UCplus Dansk in Silkeborg, Denmark; he now lives in San José, Costa Rica, and has a Costa Rican work permit from January 2027. He is open to roles in teaching, learning design, cultural exchange and international cooperation, onsite or remote. He is the creator of Dansk Plus (danskplus.dk), a Danish-grammar learning app for iOS and Android.</p>
+  <p>Jacob Gramm Gren is a Danish language teacher specialising in Dansk som andetsprog (Danish as a second language), with a decade in adult and higher education. From February 2023 to 2026 he was a language consultant (sprogkonsulent) at UCplus Dansk in Silkeborg, Denmark; he now lives in San José, Costa Rica, and has a Costa Rican work permit from January 2027. He is looking for a job based in Costa Rica in education, communication or international cooperation. He is the creator of Dansk Plus (danskplus.dk), a Danish-grammar learning app for iOS and Android.</p>
   <h2>Experience</h2>
   <ul>
     <li>Language teacher / consultant (sprogkonsulent), UCplus Dansk — Danish as a second language, adult learners.</li>
@@ -177,15 +181,19 @@ function scaleGame(){
   const container=document.getElementById('game-container');
   // Set container to native width first so we can measure it
   container.style.width=GAME_W+'px';
+  // Phones shrink the whole game to under half size; body.small enlarges the text to compensate
+  const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+  document.body.classList.toggle('small',vw/GAME_W<0.6);
   const titleH=document.getElementById('title-bar').offsetHeight;
   const hudH=document.getElementById('hud').offsetHeight;
   const footerH=document.getElementById('footer').offsetHeight;
   const extraH=titleH+hudH+footerH;
   dBox.style.bottom=(hudH+footerH+10)+'px';
   const totalNativeH=H+extraH;
-  // Scale to fit window, preserving aspect ratio
-  const scaleX=window.innerWidth/GAME_W;
-  const scaleY=window.innerHeight/totalNativeH;
+  // Scale to fit window, preserving aspect ratio. clientWidth/Height, not innerWidth/Height:
+  // on phones the 840px container itself inflates innerWidth.
+  const scaleX=vw/GAME_W;
+  const scaleY=vh/totalNativeH;
   const scale=Math.min(scaleX,scaleY);
   container.style.transform=`scale(${scale})`;
   // render the canvas at the real on-screen resolution so pixel text stays sharp
@@ -194,8 +202,10 @@ function scaleGame(){
   // Centre it
   const scaledW=GAME_W*scale;
   const scaledH=totalNativeH*scale;
-  container.style.left=((window.innerWidth-scaledW)/2)+'px';
-  container.style.top=((window.innerHeight-scaledH)/2)+'px';
+  container.style.left=((vw-scaledW)/2)+'px';
+  // Portrait phones: centre in the space above the on-screen pad, so the pad never covers the game
+  const padH=vh>vw?document.getElementById('mbc').offsetHeight:0;
+  container.style.top=Math.max(0,(vh-padH-scaledH)/2)+'px';
 }
 window.addEventListener('resize',scaleGame);
 window.addEventListener('load',scaleGame);
@@ -1544,7 +1554,7 @@ bindBtn('ml','ArrowLeft');bindBtn('mr','ArrowRight');bindBtn('mu','ArrowUp');bin
 document.getElementById('mt').addEventListener('click',()=>{if(!fading)interact();});
 const sndBtn=document.getElementById('snd');
 sndBtn.addEventListener('click',()=>{audioMuted=!audioMuted;sndBtn.textContent=audioMuted?'🔇':'🔊';if(_audioCtx){try{audioMuted?_audioCtx.suspend():_audioCtx.resume();}catch(e){}}});
-document.getElementById('sp').addEventListener('click',()=>{document.getElementById('so').style.display='none';gameOn=true;updateClock();requestAnimationFrame(loop);try{getAudio().resume();}catch(e){}if(!window._music){window._music=1;musicTick();}});
+document.getElementById('sp').addEventListener('click',()=>{document.getElementById('so').style.display='none';gameOn=true;document.body.classList.add('playing');scaleGame();updateClock();requestAnimationFrame(loop);try{getAudio().resume();}catch(e){}if(!window._music){window._music=1;musicTick();}});
 </script>
 </body>
 </html>

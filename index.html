@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Jacob Gramm Gren — Danish language teacher, educator and writer. Trilingual (Danish, English, Spanish), bridging Europe and Costa Rica. Open to roles in education, culture, communication and international cooperation — in Costa Rica or remote.">
+<meta name="description" content="Jacob Gramm Gren — State-certified Danish language teacher, educator and writer in San José, Costa Rica. Danish and English, learning Spanish. Looking for a job based in Costa Rica in education, culture, communication or international cooperation.">
 <link rel="canonical" href="https://grammgren.dk/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grammgren.dk/">
 <meta property="og:title" content="Jacob Gramm Gren — Danish language teacher · Denmark → Costa Rica">
-<meta property="og:description" content="State-certified Danish language teacher, educator and writer. Trilingual. Based in San José, Costa Rica, with a work permit from January 2027 — open to roles in education, culture, communication and international cooperation.">
+<meta property="og:description" content="State-certified Danish language teacher, educator and writer in San José, Costa Rica, with a work permit from January 2027. Danish and English, learning Spanish. Looking for a job based in Costa Rica in education, culture, communication or international cooperation.">
 <meta property="og:image" content="https://grammgren.dk/jacob.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="819">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jacob Gramm Gren — Danish language teacher · Denmark → Costa Rica">
-<meta name="twitter:description" content="Danish language teacher, educator and writer — based in Costa Rica, open to roles onsite or remote.">
+<meta name="twitter:description" content="Danish language teacher, educator and writer — in San José, looking for a job based in Costa Rica.">
 <meta name="twitter:image" content="https://grammgren.dk/jacob.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jacob Gramm Gren","jobTitle":"Danish language teacher","description":"State-certified Danish language teacher, educator and writer, based in San José, Costa Rica. Creator of the Dansk Plus grammar-learning app.","url":"https://grammgren.dk/","image":"https://grammgren.dk/jacob.jpg","email":"mailto:grammgren@proton.me","telephone":"+506 6478 1824","knowsLanguage":[{"@type":"Language","name":"Danish"},{"@type":"Language","name":"English"},{"@type":"Language","name":"Spanish"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Southern Denmark"},"homeLocation":{"@type":"Place","name":"San José, Costa Rica"},"sameAs":["https://www.linkedin.com/in/jacobgren/","https://www.instagram.com/jaakse/","https://x.com/Jaakse"]}
+{"@context":"https://schema.org","@type":"Person","name":"Jacob Gramm Gren","jobTitle":"Danish language teacher","description":"State-certified Danish language teacher, educator and writer, based in San José, Costa Rica. Creator of the Dansk Plus grammar-learning app.","url":"https://grammgren.dk/","image":"https://grammgren.dk/jacob.jpg","email":"mailto:grammgren@proton.me","telephone":"+506 6478 1824","knowsLanguage":[{"@type":"Language","name":"Danish"},{"@type":"Language","name":"English"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Southern Denmark"},"homeLocation":{"@type":"Place","name":"San José, Costa Rica"},"sameAs":["https://www.linkedin.com/in/jacobgren/","https://www.instagram.com/jaakse/","https://x.com/Jaakse"]}
 </script>
 <title>Jacob Gramm Gren — Language teacher, educator & writer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,6 +71,8 @@
   /* highlight = the teacher's marker, the page signature */
   .mark{
     background:linear-gradient(110deg,transparent 0%,var(--marker) 4%,var(--marker) 96%,transparent 100%);
+    /* shorter than the line box, so it never covers descenders on the line above */
+    background-size:100% 74%;background-position:0 72%;background-repeat:no-repeat;
     padding:.02em .12em;
     box-decoration-break:clone;-webkit-box-decoration-break:clone;
   }
@@ -111,17 +113,17 @@
   }
 
   /* ---------- hero ---------- */
-  .hero{padding-top:clamp(56px,9vw,110px);padding-bottom:clamp(48px,7vw,84px)}
+  .hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(48px,7vw,84px)}
   .hero h1{
-    font-size:clamp(40px,7.4vw,82px);
-    max-width:13ch;margin:22px 0 0;
+    font-size:clamp(38px,5.6vw,68px);
+    max-width:13ch;margin:18px 0 0;
   }
   .hero .lead{
     font-size:clamp(17px,2.1vw,21px);
-    color:var(--ink-soft);max-width:54ch;margin:28px 0 0;line-height:1.6;
+    color:var(--ink-soft);max-width:54ch;margin:22px 0 0;line-height:1.55;
   }
   .hero .lead b{color:var(--ink);font-weight:600}
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;align-items:center}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
   .btn{
     text-decoration:none;font-weight:500;font-size:15px;border-radius:999px;
     padding:13px 24px;display:inline-flex;align-items:center;gap:9px;transition:.2s;
@@ -138,7 +140,7 @@
   /* robust crop via padding-bottom (no aspect-ratio dependency) */
   .hero-portrait{position:relative;width:100%;height:0;padding-bottom:118%;border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -24px rgba(28,27,25,.42);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
   .hero-portrait img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(100%) contrast(1.03)}
-  @media(max-width:760px){ .hero-grid{grid-template-columns:1fr;gap:24px} .hero-portrait{order:-1;width:170px;height:170px;padding-bottom:0;margin:0 auto;border-radius:12px;box-shadow:0 12px 26px -16px rgba(28,27,25,.36)} }
+  @media(max-width:760px){ .hero-grid{grid-template-columns:1fr;gap:24px} .hero-portrait{order:-1;width:132px;height:132px;padding-bottom:0;margin:0 auto;border-radius:12px;box-shadow:0 12px 26px -16px rgba(28,27,25,.36)} }
 
   /* ---------- generic section ---------- */
   .section{padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(8px,2vw,16px)}
@@ -148,11 +150,18 @@
   .section-head h2.display{font-family:"Fraunces",serif}
 
   /* ---------- capabilities ---------- */
-  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .caps{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 48px}
   @media(max-width:760px){.caps{grid-template-columns:1fr}}
   .cap h3{font-family:"Fraunces",serif;font-weight:500;font-size:22px;margin-bottom:10px}
   .cap p{color:var(--ink-soft);font-size:15.5px}
   .cap .tick{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:13px;display:block;margin-bottom:12px}
+
+  .shelf{margin-top:52px}
+  .shelf-cap{color:var(--ink-soft);font-size:15.5px;margin-bottom:16px}
+  .shelf ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .shelf img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 12px 24px -14px rgba(28,27,25,.5);transition:transform .2s}
+  .shelf a:hover img{transform:translateY(-4px)}
+  @media(max-width:760px){.shelf ul{grid-template-columns:repeat(3,1fr);gap:14px}}
 
   /* ---------- experience / education list ---------- */
   .entry{display:grid;grid-template-columns:170px 1fr;gap:8px 32px;padding:26px 0;border-top:1px solid var(--rule)}
@@ -211,7 +220,7 @@
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
-    .btn .arw{transition:none}
+    .btn .arw,.shelf img{transition:none}
   }
 
   /* ---------- embedded game ---------- */
@@ -258,13 +267,13 @@
       <div class="hero-text">
       <p class="eyebrow reveal">Danish language teacher · Based in Costa Rica</p>
       <h1 class="display reveal">I help adults make a new language <span class="mark">their own.</span></h1>
-      <p class="lead reveal">I'm <b>Jacob Gramm Gren</b> — a state-certified Danish language teacher and educator with a decade in adult and higher education, and a deep personal tie to Costa Rica. In 2026 I made it home — I'm now in San José, and with my Costa Rican work permit arriving in January 2027, I'm looking for my next role where languages, education and culture meet — in teaching, learning design, cultural exchange, or international cooperation, on the ground or online.</p>
+      <p class="lead reveal">I'm <b>Jacob Gramm Gren</b> — a state-certified Danish teacher and former vice principal, now living in San José. I'm looking for a job based in Costa Rica in education, communication or international cooperation.</p>
       <div class="cta-row reveal">
         <a class="btn btn-primary" href="#contact">Get in touch <span class="arw">→</span></a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/jacobgren/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="jacob-gramm-gren-cv.pdf" download>Download CV</a>
       </div>
-      <p class="locator reveal"><span class="dot"></span> San José, Costa Rica · work permit from January 2027 · open to roles &amp; remote work</p>
+      <p class="locator reveal"><span class="dot"></span> San José, Costa Rica · work permit from January 2027</p>
       </div>
       <div class="hero-portrait reveal"><img src="jacob.jpg" alt="Jacob Gramm Gren — Danish language teacher" width="1200" height="819" fetchpriority="high" decoding="async"></div>
       </div>
@@ -284,13 +293,29 @@
         <div class="cap reveal">
           <span class="tick">/ leadership</span>
           <h3>Leadership &amp; development</h3>
-          <p>Six years at a residential adult-education college, latterly as vice principal — curriculum design, staff and daily operations, plus EU and Nordic project funding.</p>
+          <p>Six years at a residential adult-education college, latterly as vice principal — curriculum design, staff and daily operations.</p>
+        </div>
+        <div class="cap reveal">
+          <span class="tick">/ international</span>
+          <h3>EU projects &amp; communication</h3>
+          <p>I wrote the applications that secured funding from Erasmus+, Creative Europe, the European Solidarity Corps and NordPlus, reported to funders and ministries, and built partnerships across Europe and Latin America. Trained in fundraising, project management and digital marketing.</p>
         </div>
         <div class="cap reveal">
           <span class="tick">/ making</span>
           <h3>Learning design &amp; writing</h3>
-          <p>I build digital learning tools and write for real readers — I created <a href="https://danskplus.dk" target="_blank" rel="noopener">Dansk Plus</a>, a Danish-grammar app for iOS &amp; Android, and wrote <a href="https://danskplus.dk" target="_blank" rel="noopener">Piratserien</a>, six published easy-reader books in Danish for adult learners. Clear communication is the throughline.</p>
+          <p>I build digital learning tools and write for real readers — I created <a href="https://danskplus.dk/en/" target="_blank" rel="noopener">Dansk Plus</a>, a Danish-grammar app for iOS &amp; Android, and wrote <a href="https://danskplus.dk/en/" target="_blank" rel="noopener">Piratserien</a>, six published easy-reader books in Danish for adult learners. Clear communication is the throughline.</p>
         </div>
+      </div>
+      <div class="shelf reveal">
+        <p class="shelf-cap">Piratserien: my six published easy-reader books. Click a cover to read it (in Danish).</p>
+        <ul>
+          <li><a href="https://danskplus.dk/boeger/stormfuglen-du2-3.pdf" target="_blank" rel="noopener"><img src="books/stormfuglen-du2-3.jpg" alt="Cover of Stormfuglen (PDF, in Danish)" width="320" height="454" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://danskplus.dk/boeger/den-forbandede-skat-du2-4.pdf" target="_blank" rel="noopener"><img src="books/den-forbandede-skat-du2-4.jpg" alt="Cover of Den forbandede skat (PDF, in Danish)" width="320" height="454" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://danskplus.dk/boeger/den-anden-moent-du2-4.pdf" target="_blank" rel="noopener"><img src="books/den-anden-moent-du2-4.jpg" alt="Cover of Den anden mønt (PDF, in Danish)" width="320" height="454" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://danskplus.dk/boeger/kortets-ejer-du2-5.pdf" target="_blank" rel="noopener"><img src="books/kortets-ejer-du2-5.jpg" alt="Cover of Kortets ejer (PDF, in Danish)" width="320" height="454" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://danskplus.dk/boeger/mytteri-du2-5.pdf" target="_blank" rel="noopener"><img src="books/mytteri-du2-5.jpg" alt="Cover of Mytteri (PDF, in Danish)" width="320" height="454" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://danskplus.dk/boeger/sidste-kurs-du2-6.pdf" target="_blank" rel="noopener"><img src="books/sidste-kurs-du2-6.jpg" alt="Cover of Sidste kurs (PDF, in Danish)" width="320" height="454" loading="lazy" decoding="async"></a></li>
+        </ul>
       </div>
     </section>
 
@@ -304,8 +329,8 @@
         <div class="when">2026 — present</div>
         <div>
           <div class="role">Creator — Dansk Plus</div>
-          <div class="org"><a href="https://danskplus.dk" target="_blank" rel="noopener">danskplus.dk · iOS &amp; Android</a></div>
-          <p class="desc">Designed, built and shipped a Danish-grammar learning app: daily AI-generated exercises across 14 grammar topics, an AI teacher that explains every mistake in the learner's own language, and DU2/DU3 modultest training with AI feedback — free to use, with classes for teachers. Wrote and published <em>Piratserien</em>: six easy-reader books for adults at DU2 level, free as PDF and available in print, with a teacher's guide for classroom use.</p>
+          <div class="org"><a href="https://danskplus.dk/en/" target="_blank" rel="noopener">danskplus.dk · iOS &amp; Android</a></div>
+          <p class="desc">Designed, built and shipped a Danish-grammar learning app: daily AI-generated exercises across 14 grammar topics, an AI teacher that explains every mistake, and classes for teachers. The lessons and quizzes are free; a subscription adds explanations in the learner's own language and DU2/DU3 modultest training with AI feedback. Wrote and published <em>Piratserien</em>: six easy-reader books for adults at DU2 level, free as PDF and available in print, with a teacher's guide for classroom use.</p>
         </div>
       </div>
 
@@ -323,7 +348,7 @@
         <div>
           <div class="role">Teacher, business developer, latterly vice principal</div>
           <div class="org"><a href="https://www.snoghoj.dk" target="_blank" rel="noopener">Snoghøj Folk High School</a></div>
-          <p class="desc">Six years at a residential adult-education college (<em>folkehøjskole</em>), joining as a teacher and ending as vice principal. Taught language, philosophy and the humanities in Danish and English, mainly to international students. Secured funding from EU, Nordic and private sources — including Erasmus+, the European Solidarity Corps and NordPlus — wrote the applications, and reported to funders, municipalities and ministries. Built a Nordic-Baltic cultural-exchange project and partnerships across Europe and Latin America. Managed staff, curriculum development and day-to-day operations.</p>
+          <p class="desc">Six years at a residential adult-education college (<em>folkehøjskole</em>), joining as a teacher and ending as vice principal. Taught language, philosophy and the humanities in Danish and English, mainly to international students. Secured funding from EU, Nordic and private sources — including Erasmus+, Creative Europe, the European Solidarity Corps and NordPlus — wrote the applications, and reported to funders, municipalities and ministries. Built a Nordic-Baltic cultural-exchange project and partnerships across Europe and Latin America. Managed staff, curriculum development and day-to-day operations.</p>
         </div>
       </div>
 
@@ -357,7 +382,7 @@
         <div>
           <div class="role">MA, Middle East Studies</div>
           <div class="org">University of Southern Denmark</div>
-          <p class="desc">An area-studies degree in the politics, culture and society of a world region — thesis on music and cultural movements during the 2010–11 Arab Spring.</p>
+          <p class="desc">Taught entirely in English. An area-studies degree in the politics, culture and society of a world region — thesis on music and cultural movements during the 2010–11 Arab Spring.</p>
         </div>
       </div>
 
@@ -379,7 +404,7 @@
       <ul class="facts reveal" style="max-width:680px">
           <li><span class="k">Running</span><span class="v">Long-distance runner with <b>Silkeborg Atletikklub (SAK 77)</b> — road races from 10K to the marathon.</span></li>
           <li><span class="k">Listening</span><span class="v">A lifelong <b>heavy metal</b> head and growing vinyl collector.</span></li>
-          <li><span class="k">Writing</span><span class="v">Author of <b>Piratserien</b>, six easy-reader books in Danish for adult learners at DU2 level — free at <a href="https://danskplus.dk" target="_blank" rel="noopener">danskplus.dk</a> and in print.</span></li>
+          <li><span class="k">Writing</span><span class="v">Author of <b>Piratserien</b>, six easy-reader books in Danish for adult learners at DU2 level — free at <a href="https://danskplus.dk/en/" target="_blank" rel="noopener">danskplus.dk</a> and in print.</span></li>
           <li><span class="k">Languages</span><span class="v">Danish (native) · English (near-native — MA taught entirely in English, and I taught in it for years) · Spanish (building fluency) — equally at home in Europe and in Costa Rica.</span></li>
           <li><span class="k">Elsewhere</span><span class="v">Facilitator at <b>UNLEASH</b> (2017), the global innovation lab on the UN Sustainable Development Goals. Board member of <b>Danmarks Teaterforeninger</b> (2019–22), working with the Ministry of Culture. Technology and culture lead at <b>DiEM25</b>.</span></li>
           <li><span class="k">Also trained</span><span class="v">Fundraising (Fundraiseren.dk) · Mentor for young adults (Højskoleforeningen) · Project management · Google Digital Garage, digital marketing.</span></li>
@@ -401,7 +426,7 @@
     <section class="contact wrap" id="contact">
       <p class="eyebrow reveal">Get in touch</p>
       <h2 class="reveal">Let's find out if I'm a good fit.</h2>
-      <p class="reveal">Hiring for a role in education, culture, communication, or international cooperation in Costa Rica — or open to working with someone remotely? My Costa Rican work permit comes through in January 2027, so I can start from then. I'd love to hear from you.</p>
+      <p class="reveal">Hiring for a role in education, culture, communication, or international cooperation in Costa Rica, on site or online? My Costa Rican work permit comes through in January 2027, so I can start from then. I'd love to hear from you.</p>
       <div class="links reveal">
         <a class="solid" href="mailto:grammgren@proton.me?subject=Hello%20Jacob">Email me →</a>
         <a href="https://wa.me/50664781824" target="_blank" rel="noopener">WhatsApp +506 6478 1824</a>

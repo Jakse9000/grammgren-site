@@ -19,8 +19,6 @@ const kr = (v) => (v === null || v === undefined ? '–' : '₡ ' + n(v));
 const date = (d, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(d + 'T12:00Z').toLocaleDateString('da-DK', { timeZone: 'UTC', ...o });
 const when = (iso) => new Date(iso).toLocaleString('da-DK', { timeZone: 'America/Costa_Rica', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const span = (t) => { const m = Math.round((Date.parse(t.ended_at) - Date.parse(t.started_at)) / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} t ${m % 60} min`; };
-/** Læser et tal, som det skrives på dansk: 43.000 og 41,5. */
-const read = (v) => { let t = String(v ?? '').replace(/[\s₡]/g, ''); if (!t) return null; if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); const x = Number(t); return Number.isFinite(x) ? x : NaN; };
 const show = (v) => (v === null || v === undefined ? '' : (+v).toLocaleString('da-DK', { maximumFractionDigits: 2 }));
 function toast(t) { $('#toast')?.remove(); const e = h('div', { id: 'toast', role: 'status' }, t); (($('dialog[open]')) || document.body).append(e); setTimeout(() => e.remove(), 3600); }
 const why = (e) => {
@@ -170,8 +168,8 @@ async function run(f, btn) { if (busy) return; busy = true; if (btn) btn.disable
 const field = (t, el) => h('label', {}, t, el);
 const text = (v, more) => h('input', { type: 'text', value: v ?? '', autocomplete: 'off', ...more }), amount = (v, more) => text(show(v), { inputmode: 'decimal', ...more });
 const day = (v) => h('input', { type: 'date', value: v ?? '' }), check = (t, on) => { const i = h('input', { type: 'checkbox' }); i.checked = on; return [h('label', { class: 'check' }, i, t), i]; };
-/** Læser talfelterne. Et felt, der ikke kan læses, bliver markeret, i stedet for at gemme noget forkert. */
-function numbers(o) { const r = {}; for (const [k, [i, name, need, max]] of Object.entries(o)) { const v = read(i.value); if (Number.isNaN(v) || (v !== null && (v < 0 || v > max)) || (need && !v)) { i.focus(); toast(`Tjek feltet "${name}"`); return null; } r[k] = v; } return r; }
+/** Læser talfelterne: [felt, navn, skal udfyldes, højst, har decimaler]. Et felt, der ikke kan læses, bliver markeret, i stedet for at gemme noget forkert. */
+function numbers(o) { const r = {}; for (const [k, [i, name, need, max, parts]] of Object.entries(o)) { const v = R.number(i.value, !parts); if (Number.isNaN(v) || (v !== null && (v < 0 || v > max)) || (need && !v)) { i.focus(); toast(`Tjek feltet "${name}"`); return null; } r[k] = v; } return r; }
 /** Et kilometertal, der ikke passer med de andre, er næsten altid en slåfejl. */
 function kmOdd(v, d, id) { if (v === null) return null; const r = R.readings(D.entries.filter((e) => e.id !== id)), before = r.filter((x) => x.day < d).at(-1), aft = r.find((x) => x.day > d); if (before && v < before.km) return `Den ${date(before.day)} stod der ${n(before.km)} km. Er ${n(v)} rigtigt?`; if (aft && v > aft.km) return `Den ${date(aft.day)} stod der ${n(aft.km)} km. Er ${n(v)} rigtigt?`; if (before && v - before.km > 5000 && R.dayDiff(before.day, d) < 30) return `Det er ${n(v - before.km)} km mere end sidst. Er ${n(v)} rigtigt?`; return null; }
 function buttons(e, save, close) {
@@ -179,7 +177,8 @@ function buttons(e, save, close) {
   b.addEventListener('click', () => run(async () => {
     const row = await save(); if (!row) return;
     const odd = kmOdd(row.odometer ?? null, row.day, e?.id); if (odd && !sure) { sure = true; ask.textContent = odd; ask.hidden = false; b.textContent = 'Ja, gem'; return; }
-    await row.go?.(); delete row.go; await store.save({ ...(e?.id ? { id: e.id } : {}), ...row }); close(); await reload(); toast('Gemt');
+    // Den gamle kvittering slettes først, når posten peger på den nye. Ryger nettet undervejs, er intet tabt.
+    const old = await row.go?.(); delete row.go; await store.save({ ...(e?.id ? { id: e.id } : {}), ...row }); if (old) await store.unload(old).catch(console.error); close(); await reload(); toast('Gemt');
   }, b));
   const del = e?.id && h('details', {}, h('summary', {}, 'Slet'), h('button', { type: 'button', onclick: (x) => run(async () => { await store.drop(e); close(); await reload(); toast('Slettet'); }, x.target) }, 'Slet for altid'));
   return [ask, h('div', { class: 'row' }, b), del];
@@ -191,7 +190,7 @@ function fuelForm(e) {
   open(e ? 'Ret tankning' : 'Ny tankning', (close) => {
     const o = km(), d = day(e?.day || R.today()), l = amount(e?.litres), c = amount(e?.cost), k = amount(e?.odometer, { placeholder: o ? 'Sidst: ' + n(o.km) : '' }), p = text(e?.place, { maxlength: 120 }), [fl, f] = check('Tanken blev fyldt helt op', e?.full_tank ?? true), [ml, m] = check('Jeg glemte at skrive en tankning før denne', e?.missed_before ?? false);
     return [h('div', { class: 'two' }, field('Liter', l), field('Pris i alt, colones', c)), h('div', { class: 'two' }, field('Kilometertal', k), field('Dato', d)), field('Tankstation', p), fl, ml,
-      buttons(e, async () => { const v = numbers({ litres: [l, 'Liter', true, 199], cost: [c, 'Pris', false, 1e7], odometer: [k, 'Kilometertal', false, 1999999] }); if (!v || !pastDay(d)) return null; return { ...base, kind: 'fuel', title: 'Tankning', day: d.value, place: p.value.trim() || null, full_tank: f.checked, missed_before: m.checked, ...v }; }, close)];
+      buttons(e, async () => { const v = numbers({ litres: [l, 'Liter', true, 199, true], cost: [c, 'Pris', false, 1e7], odometer: [k, 'Kilometertal', false, 1999999] }); if (!v || !pastDay(d)) return null; return { ...base, kind: 'fuel', title: 'Tankning', day: d.value, place: p.value.trim() || null, full_tank: f.checked, missed_before: m.checked, ...v }; }, close)];
   });
 }
 function odoForm(e) {
@@ -220,7 +219,7 @@ function entryForm(e) {
         if (!t.value.trim()) { t.focus(); toast('Skriv, hvad det var'); return null; }
         if (v.next_km && v.odometer && v.next_km <= v.odometer) { nk.focus(); toast('"Næste gang" skal være højere end kilometertallet'); return null; }
         const row = { ...base, kind, topic: top.value, title: t.value.trim(), day: d.value, place: p.value.trim() || null, note: note.value.trim() || null, next_day: nd.value || null, spread_from: sf.value || null, receipt: e?.receipt || null, ...v, next_km: v.next_km || null, spread_months: Math.max(1, Math.round(v.spread_months || 1)) };
-        if (file.files[0]) row.go = async () => { row.receipt = await store.upload(await shrink(file.files[0])); if (e?.receipt) await store.unload(e.receipt); };
+        if (file.files[0]) row.go = async () => { row.receipt = await store.upload(await shrink(file.files[0])); return e?.receipt; };
         return row;
       }, close)];
   });
@@ -239,7 +238,7 @@ function settings() {
         const code = await store.addDevice(name.value.trim() || 'Tablet'); D.devices = (await store.load()).devices; listPads();
         out.replaceChildren(h('p', {}, 'Sæt koden ind i Nova under Indstillinger → Portal. Den vises kun denne ene gang.'), h('div', { class: 'code' }, code), h('button', { type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(code); toast('Koden er kopieret'); } catch { toast('Hold fingeren på koden for at kopiere den'); } } }, 'Kopiér koden'));
       }, x.target) }, 'Lav en kode')), out,
-      h('h3', {}, 'Backup'), h('p', { class: 'muted small' }, 'Den gratis database har ingen automatisk backup, så hent en fil i ny og næ. Billeder af kvitteringer er ikke med.'), h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => { const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ gemt: new Date().toISOString(), ...D, devices: undefined }, null, 1)], { type: 'application/json' })), download: `nova-backup-${R.today()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); } }, 'Hent backup')),
+      h('h3', {}, 'Backup'), h('p', { class: 'muted small' }, 'Den gratis database har ingen automatisk backup, så hent en fil i ny og næ. Billeder af kvitteringer er ikke med.'), h('div', { class: 'row' }, h('button', { type: 'button', onclick: (x) => run(async () => { const all = await store.backup(), a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ gemt: new Date().toISOString(), ...all }, null, 1)], { type: 'application/json' })), download: `nova-backup-${R.today()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, x.target) }, 'Hent backup')),
       h('p', { class: 'muted small' }, '3D-model: "2018 Nissan Qashqai" af 007 (Sketchfab), CC BY 4.0. Højder: Terrain Tiles (SRTM, GMTED2010 og ETOPO1, med tak til U.S. Geological Survey og NOAA). Veje, byer og grænser © OpenStreetMap-bidragydere via OpenFreeMap og OpenMapTiles.'),
       !store.demo && h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => run(async () => { close(); await store.logout(); }) }, 'Log ud'))];
   });

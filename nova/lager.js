@@ -7,15 +7,17 @@ const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, 
 
 function sky() {
   const db = window.supabase.createClient(URL_, KEY, { auth: { experimental: { passkey: true } } }), box = db.storage.from('nova-kvitteringer');
-  const owner = async () => { if (fail(await db.rpc('nova_is_owner'))) return true; await db.auth.signOut(); throw new Error('ikke-ejer'); };
+  const owner = async () => { if (fail(await db.rpc('nova_is_owner'))) return true; await out(); throw new Error('ikke-ejer'); };
   // Databasen giver højst 1000 rækker ad gangen.
-  const all = async (make) => { const out = []; for (let i = 0; ; i += 1000) { const d = fail(await make().range(i, i + 999)); out.push(...d); if (d.length < 1000) return out; } };
+  const all = async (make, step = 1000) => { const out = []; for (let i = 0; ; i += step) { const d = fail(await make().range(i, i + step - 1)); out.push(...d); if (d.length < step) return out; } };
+  // Kun denne enhed. Uden "local" logger Supabase også telefonen og tabletten ud.
+  const out = () => db.auth.signOut({ scope: 'local' });
   return {
     demo: false,
     async session() { const { data } = await db.auth.getSession(); return data.session ? owner() : false; },
     async login(email, password) { fail(await db.auth.signInWithPassword({ email, password })); return owner(); },
     async finger() { fail(await db.auth.signInWithPasskey()); return owner(); },
-    logout: () => db.auth.signOut(),
+    logout: out,
     onOut: (f) => db.auth.onAuthStateChange((e) => { if (e === 'SIGNED_OUT') f(); }),
     async addFinger() { fail(await db.auth.registerPasskey()); },
     fingers: async () => fail(await db.auth.passkey.list()) || [],
@@ -30,6 +32,15 @@ function sky() {
       ]);
       const r = new Map(routes.map((x) => [x.id, x.route])); trips.forEach((t) => { t.route = r.get(t.id) || []; });
       return { entries, trips, reports, devices };
+    },
+    /** Alt til en backup, med ruten på hver eneste tur. [load] henter kun de nyeste ruter, så siden er hurtig. */
+    async backup() {
+      const [entries, trips, reports] = await Promise.all([
+        all(() => db.from('nova_entries').select('*').order('day', { ascending: false }).order('id')),
+        all(() => db.from('nova_trips').select('*').order('id', { ascending: false }), 200),
+        all(() => db.from('nova_reports').select('*').order('day', { ascending: false }).order('id')),
+      ]);
+      return { entries, trips, reports };
     },
     async save(e) { const row = Object.fromEntries(ENTRY.map((k) => [k, e[k] ?? null])); return fail(await (e.id ? db.from('nova_entries').update(row).eq('id', e.id) : db.from('nova_entries').insert(row)).select().single()); },
     async drop(e) { fail(await db.from('nova_entries').delete().eq('id', e.id)); if (e.receipt) await box.remove([e.receipt]); },
@@ -66,6 +77,7 @@ function demo() {
         e('fee', 'syn', 210, 'Syn', { cost: 9500, next_day: back(-34) }));
       return (d = { entries, trips, reports: [{ id: id(), day: back(3), title: 'Ugens bil', body: 'Et eksempel på den ugentlige rapport. Forbruget er lidt bedre end i sidste måned, og batteriet starter bilen med normal spænding. Intet haster.' }], devices: [] });
     },
+    async backup() { const { devices, ...rest } = await this.load(); return rest; },
     async save(e) { const row = { ...e, id: e.id || id() }, i = d.entries.findIndex((x) => x.id === row.id); if (i < 0) d.entries.push(row); else d.entries[i] = row; return row; },
     async drop(e) { d.entries = d.entries.filter((x) => x.id !== e.id); }, async dropTrip(i) { d.trips = d.trips.filter((t) => t.id !== i); },
     upload: async (b) => URL.createObjectURL(b), unload: async () => {}, receipt: async (p) => p,

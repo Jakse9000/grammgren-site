@@ -6,12 +6,35 @@ export const dayDiff = (a, b) => Math.round((Date.parse(b + 'T00:00Z') - Date.pa
 const num = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(+v) ? null : +v);
 const month = (day, add) => { const [y, m] = day.split('-').map(Number), n = y * 12 + m - 1 + add; return `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, '0')}`; };
 
-/** Kilometertal, der er aflæst: [{day, km}], ældste først. Et tal, der er lavere end et tidligere, er en slåfejl og springes over. */
+/**
+ * Læser et tal, som folk og kvitteringer skriver det: 43.000, 43,000 og 28,500.00. Er der både punktum og komma, er det sidste
+ * decimaltegnet. [whole]: beløb og kilometertal, hvor tre cifre efter tegnet er tusinder. Ellers (liter) er de decimaler: 41,507.
+ * Et tomt felt giver null, og noget, der ikke er et tal, giver NaN.
+ */
+export function number(v, whole = true) {
+  let t = String(v ?? '').replace(/[\s₡]/g, ''); if (!t) return null;
+  const c = t.lastIndexOf(','), d = t.lastIndexOf('.');
+  if (c >= 0 && d >= 0) t = c > d ? t.replaceAll('.', '').replace(',', '.') : t.replaceAll(',', '');
+  else if (/^\d{1,3}(,\d{3})+$|^\d{1,3}(\.\d{3})+$/.test(t) && (whole || t.split(/[.,]/).length > 2)) t = t.replace(/[.,]/g, '');
+  else t = t.replace(',', '.');
+  const x = Number(t); return Number.isFinite(x) ? x : NaN;
+}
+
+/**
+ * Kilometertal, der er aflæst: [{day, km, entry}], ældste først. Tallet kan kun stige, så de aflæsninger, der ikke passer med
+ * flertallet, er slåfejl og springes over. Står det lige, gælder de ældste.
+ */
 export function readings(entries) {
-  const all = entries.filter((e) => num(e.odometer) !== null).map((e) => ({ day: e.day, km: +e.odometer })).sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.km - b.km));
+  const all = entries.filter((e) => num(e.odometer) !== null).map((e) => ({ day: e.day, km: +e.odometer, entry: e })).sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.km - b.km));
   const out = [];
   for (const r of all) if (!out.length || r.km >= out[out.length - 1].km) out.push(r);
-  return out;
+  if (out.length === all.length) return out;
+  // Et for højt tal ville ellers skubbe alle de rigtige bagefter ud. Den længste række, der kun stiger, vinder.
+  const len = [], from = []; let end = 0;
+  all.forEach((r, i) => { len[i] = 1; from[i] = -1; for (let j = 0; j < i; j++) if (all[j].km <= r.km && len[j] + 1 > len[i]) { len[i] = len[j] + 1; from[i] = j; } if (len[i] > len[end]) end = i; });
+  if (len[end] <= out.length) return out;
+  const best = []; for (let i = end; i >= 0; i = from[i]) best.unshift(all[i]);
+  return best;
 }
 
 /** Kilometertallet lige nu: det sidst aflæste plus Novas ture fra dagene efter. [exact]: der er ikke kørt siden. */
@@ -28,12 +51,12 @@ export function odometer(entries, trips) {
  */
 export function economy(entries) {
   const f = entries.filter((e) => e.kind === 'fuel').sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : (num(a.odometer) ?? 0) - (num(b.odometer) ?? 0)));
-  const legs = [];
+  const legs = [], good = new Set(readings(entries).map((r) => r.entry));
   let from = null, litres = 0, cost = 0, ok = true;
   for (const e of f) {
     if (e.missed_before) ok = false;
     litres += +e.litres; if (num(e.cost) === null) cost = null; else if (cost !== null) cost += +e.cost;
-    const km = num(e.odometer);
+    const km = good.has(e) ? num(e.odometer) : null;            // en slåfejl tæller som et tal, der mangler
     if (!e.full_tank) continue;
     // Uden kilometertal kendes strækningen ikke endnu. Literne tælles med i den næste.
     if (km === null) { if (from === null) { litres = 0; cost = 0; ok = true; } continue; }
@@ -59,17 +82,19 @@ export function months(entries, now = today(), n = 12) {
 /** Betalt i alt i et kalenderår, efter den dag der blev betalt. */
 export const paidIn = (entries, year) => entries.filter((e) => e.day.startsWith(String(year))).reduce((s, e) => s + (num(e.cost) || 0), 0);
 
-/** Påmindelser: den nyeste post om hvert emne bestemmer, hvornår det er tid igen. Den, der haster mest, står først. */
+/**
+ * Påmindelser: den nyeste post om hvert emne, der har et "næste gang", bestemmer, hvornår det er tid igen. En post uden (fx en
+ * liter olie fyldt på) ændrer intet. Den, der haster mest, står først.
+ */
 export function reminders(entries, km, now = today()) {
   const latest = new Map();
   for (const e of [...entries].sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : (a.created_at || '') < (b.created_at || '') ? -1 : 1))) {
-    if (e.kind === 'fuel' || e.kind === 'odometer') continue;
+    if (e.kind === 'fuel' || e.kind === 'odometer' || (num(e.next_km) === null && !e.next_day)) continue;
     latest.set(!e.topic || e.topic === 'andet' ? 'andet:' + (e.title || '').trim().toLowerCase() : e.topic, e);
   }
   const out = [];
   for (const e of latest.values()) {
     const nk = num(e.next_km), kmLeft = nk !== null && km !== null && km !== undefined ? nk - km : null, daysLeft = e.next_day ? dayDiff(now, e.next_day) : null;
-    if (nk === null && daysLeft === null) continue;
     const used = [];
     if (kmLeft !== null && num(e.odometer) !== null && nk > +e.odometer) used.push((km - e.odometer) / (nk - e.odometer));
     if (daysLeft !== null) { const all = dayDiff(e.day, e.next_day); if (all > 0) used.push((all - daysLeft) / all); }

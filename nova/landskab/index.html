@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+  html,body{margin:0;height:100%;background:#060709;overflow:hidden;touch-action:none;font-family:sans-serif}
+  canvas{position:absolute;inset:0;display:block}
+  #names{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  #names div{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;color:#8f97a5;text-shadow:0 0 4px #000,0 0 8px #000;transition:opacity .35s;opacity:0;will-change:transform}
+  #names div.lit{color:#fff;font-weight:600;font-size:15px}
+  #names div::before{content:'';position:absolute;left:-11px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#7b8494}
+  #names div.lit::before{width:7px;height:7px;left:-13px;margin-top:-3px;background:#fff;box-shadow:0 0 8px 3px #ff2346}
+</style></head><body>
+<div id="names"></div>
+<script src="../bil/three.min.js"></script>
+<script src="bro.js"></script>
+<script src="ribbon.js"></script>
+<script src="film.js"></script>
+<script src="diary.js"></script>
+</body></html>
